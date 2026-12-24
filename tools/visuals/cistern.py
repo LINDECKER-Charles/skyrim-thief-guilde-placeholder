@@ -123,7 +123,10 @@ class Materials:
         if colours:
             attribute = nodes.new("ShaderNodeVertexColor")
             attribute.layer_name = "Col"
-            paint = node("ShaderNodeVectorMath", "MULTIPLY", paint, attribute.outputs["Color"])
+            tint = attribute.outputs["Color"]
+            if blend and env_scale and own_emit:  # the game tints the glass before any conversion to linear light
+                tint = node("ShaderNodeVectorMath", "POWER", tint, (2.2,) * 3)
+            paint = node("ShaderNodeVectorMath", "MULTIPLY", paint, tint)
             if vertex_alpha:
                 opacity = node("ShaderNodeMath", "MULTIPLY", opacity, attribute.outputs["Alpha"])
         if effect:  # flames, glows, mist: seen, but the lamps of the cell give the light

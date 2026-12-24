@@ -62,6 +62,8 @@ Trophies*. Without it, type the command in the console. The choice is kept in yo
 | **Show the hints.** Off, a placeholder only tells that the Guild does not have the trophy yet. | On | `set TGTP_ShowHints to 0` (or `1`) |
 | **Allow taking trophies back.** On, the seven items given to Delvin Mallory can be taken from their shelf. | Off | `set TGTP_LockTrophies to 0` (or `1`) |
 
+![The settings page: hints on, taking trophies back off](docs/images/menu.jpg)
+
 A trophy that you take leaves its glass on the shelf. Activate that glass with the item in your bag to put it back,
 even once the setting is off again. The gifts for the odd jobs and the crown never leave, as in the base game.
 

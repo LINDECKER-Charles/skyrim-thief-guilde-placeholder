@@ -65,6 +65,8 @@ Guild Trophies*. Sans lui, tapez la commande dans la console. Le choix est gard�
 | **Show the hints** (montrer les indices). Désactivé, un moulage dit seulement que la Guilde n'a pas encore ce trophée. | Activé | `set TGTP_ShowHints to 0` (ou `1`) |
 | **Allow taking trophies back** (permettre de reprendre les trophées). Activé, les sept objets remis à Delvin Mallory peuvent être pris sur leur étagère. | Désactivé | `set TGTP_LockTrophies to 0` (ou `1`) |
 
+![La page de réglages : indices activés, reprise des trophées désactivée](docs/images/menu.jpg)
+
 Un trophée pris laisse son moulage en verre sur l'étagère. Activez ce verre avec l'objet dans votre sac pour l'y
 remettre, même une fois le réglage désactivé. Les cadeaux des petits contrats et la couronne ne partent jamais, comme dans
 le jeu de base.

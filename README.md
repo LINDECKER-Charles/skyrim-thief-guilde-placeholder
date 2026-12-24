@@ -1,0 +1,2 @@
+# skyrim-thief-guilde-placeholder
+

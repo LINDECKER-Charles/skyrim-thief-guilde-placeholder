@@ -21,10 +21,14 @@ EndEvent
 ; Everything starts in a room of our own that no player sees, so that the plugin does not edit the Cistern. Run again after each load: another mod may have moved
 ; the shelves since, and what is already in place stays.
 Function Settle()
+	If !Menu
+		Menu = TGTP_Room.Ours(0x80A) as Quest
+	EndIf
 	TGTP_Room.Bring(Watcher, Anchor, Anchor)
 	Int Index = Placeholders.Length
 	While Index > 0
 		Index -= 1
+		Placeholders[Index].Complete(Index)
 		Placeholders[Index].Settle(Anchor)
 	EndWhile
 	Watch()

@@ -21,6 +21,11 @@ Function Bring(ObjectReference akWhat, ObjectReference akPlace, ObjectReference 
 	EndIf
 EndFunction
 
+; A record of this plugin, by its number in it. A save made before the record existed may keep empty the property that names it.
+Form Function Ours(Int aiNumber) Global
+	Return Game.GetFormFromFile(aiNumber, "ThievesGuildTrophyPlaceholders.esp")
+EndFunction
+
 ; Our copies have the model of the object in the hand: without this, a blow would knock them off the shelf.
 Function Hold(ObjectReference akWhat) Global
 	If akWhat.Is3DLoaded()

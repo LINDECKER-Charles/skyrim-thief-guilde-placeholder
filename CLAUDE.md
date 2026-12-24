@@ -35,7 +35,10 @@ dotnet run --project src/TrophyPlaceholders -- verify    # relit dist/
 dotnet run --project src/TrophyPlaceholders -- package   # archive de release dans artifacts/
 dotnet run --project src/TrophyPlaceholders -- deploy --mods <dossier mods de MO2>
 dotnet test --solution ThievesGuildTrophyPlaceholders.slnx
+python -m unittest discover -s release/tests -t .        # publieur Nexus
 ```
+
+Publier la release GitHub `v<version>` envoie son archive sur Nexus (`nexus.yml`) : ne la créer qu'une fois le mod prêt.
 
 ## commit
 
@@ -53,6 +56,7 @@ Carte `chemin → scope` (Conventional Commits en français).
 | `README.md`, `README.fr.md` | `docs(readme)` |
 | `docs/images/`, `tools/visuals/` | `(images)` |
 | `docs/nexus/` | `docs(nexus)` |
+| `release/` (publieur Nexus en Python, `nexus.json`) | `(release)` |
 | autres docs | `docs` |
 | `.github/workflows/`, `.github/dependabot.yml` | `ci` |
 | fichiers de build racine, `CLAUDE.md`, `.gitignore`, `.gitattributes` | `build` / `chore` |

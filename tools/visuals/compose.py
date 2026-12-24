@@ -140,7 +140,10 @@ def main():
         return args.frames / f"{name}.png"
 
     titled(frame("cover"), full, 0.98, 372, ["See what is missing. Know where to look.", "No SKSE, light plugin"]).save(args.out, "nexus-cover")
-    titled(frame("wide"), (1300, 372), 0.62, 92, ["See what is missing. Know where to look."]).save(args.out, "nexus-header")
+    # Nexus writes the name of the mod over the lower left of its header.
+    header = Picture(frame("wide"), (1300, 372))
+    header.shade([(0, 150), (0.4, 0), (1, 0)], horizontal=True)
+    header.save(args.out, "nexus-header")
     titled(frame("wide"), (1280, 400), 0.66, 98, ["See what is missing. Know where to look."]).save(args.out, "banner")
     Picture(frame("missing"), full).caption("Everything is still to be found", "15 glass casts wait where the trophies will go").save(args.out, "shelves-missing")
     Picture(frame("progress"), full).caption("The first trophies are in", "Each cast leaves when its trophy arrives").save(args.out, "shelves-progress")

@@ -13,7 +13,7 @@ are versioned. The archive of the mod contains none of these images.
 |---|---|---|
 | `banner.jpg` | 1280x400 | the shelves, title of the mod |
 | `nexus-cover.jpg` | 1920x1080 | the shelves, title of the mod |
-| `nexus-header.jpg` | 1300x372 | the shelves, title of the mod |
+| `nexus-header.jpg` | 1300x372 | the shelves, without a title: Nexus writes the name of the mod over it |
 | `shelves-missing.jpg` | 1920x1080 | the 15 glass casts |
 | `hint.jpg` | 1920x1080 | the message of the Queen Bee Statue, with the text of the plugin |
 | `shelves-progress.jpg` | 1920x1080 | some trophies earned, the others in glass |

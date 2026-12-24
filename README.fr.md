@@ -1,3 +1,5 @@
+![Thieves Guild Trophy Placeholders](docs/images/banner.jpg)
+
 # Thieves Guild Trophy Placeholders
 
 [English](README.md) | **Français**
@@ -17,6 +19,15 @@ qu'il vous reste à rapporter, sous la forme d'un moulage en verre transparent.
 
 Pas de SKSE, pas de menu, pas de nouvelle quête dans le journal. Le plugin est léger (ESL) et ne modifie aucun record du
 jeu. Les textes du mod sont en anglais.
+
+![Les étagères au départ, avec 15 moulages en verre](docs/images/shelves-missing.jpg)
+
+| Examiner un moulage | Quelques contrats plus tard |
+|---|---|
+| ![Le message d'un moulage : quête et indice](docs/images/hint.jpg) | ![Une partie des trophées en place, les autres en verre](docs/images/shelves-progress.jpg) |
+
+*Rendus faits dans Blender à partir des fichiers du jeu, pas des captures en jeu
+([crédits](docs/images/CREDITS.md)).*
 
 ## Les 15 trophées
 

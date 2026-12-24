@@ -1,3 +1,5 @@
+![Thieves Guild Trophy Placeholders](docs/images/banner.jpg)
+
 # Thieves Guild Trophy Placeholders
 
 **English** | [Français](README.fr.md)
@@ -15,6 +17,15 @@ still bring back, as a see-through glass cast of the object.
 - **Keep the shelves full.** An item given to Delvin Mallory stays on display. You cannot take it back to sell it again.
 
 No SKSE, no menu, no new quest in your journal. The plugin is light (ESL) and edits no record of the game.
+
+![The shelves at the start, with 15 glass casts](docs/images/shelves-missing.jpg)
+
+| Examining a cast | A few jobs later |
+|---|---|
+| ![The message of a cast: quest and hint](docs/images/hint.jpg) | ![Some trophies in place, the others in glass](docs/images/shelves-progress.jpg) |
+
+*Renders made in Blender from the files of the game, not in-game screenshots
+([credits](docs/images/CREDITS.md)).*
 
 ## The 15 trophies
 

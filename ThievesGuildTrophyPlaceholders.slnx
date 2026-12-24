@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TrophyPlaceholders/TrophyPlaceholders.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TrophyPlaceholders.Tests/TrophyPlaceholders.Tests.csproj" />
+  </Folder>
+</Solution>

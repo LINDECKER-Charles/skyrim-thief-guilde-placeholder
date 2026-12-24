@@ -8,12 +8,12 @@ publier est une décision du mainteneur.
 | Mod name | `Thieves Guild Trophy Placeholders` |
 | Category | *Guilds/Factions* |
 | Language | English |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Adult content | non |
 | Brief overview | `summary.txt` (350 caractères au plus) |
 | Description | `description.bbcode`, collée dans l'éditeur en mode BBCode |
 | Requirements | aucun |
-| Tags | ceux que propose le formulaire : *Immersive*, *Lore-Friendly*, *Vanilla-friendly*… |
+| Tags | *Gameplay*, *Quality of Life* |
 | Header | `../images/nexus-header.jpg` |
 | Images | `screenshots.md` |
 

@@ -76,6 +76,7 @@ class Picture:
 
     def save(self, out, name):
         width, height = self.size
+        self.shade([(0, 0), (0.92, 0), (1, 170)], horizontal=False)
         self.text((width - 20, height - 14), NOTICE, max(13, round(height / 62)), GREY, anchor="rs")
         self.image.save(out / f"{name}.jpg", quality=90, optimize=True, progressive=True)
         print(f"{name}.jpg {width}x{height}")
@@ -111,7 +112,7 @@ def hint(frame, size, text):
             else:
                 line = f"{line} {word}".strip()
         lines.append(line)
-    height, middle = 46 * len(lines) + 190, size[0] * 0.5
+    height, middle = 46 * len(lines) + 190, size[0] * 0.34  # the cast is on the right
     box = (round(middle - 500), round((size[1] - height) / 2), round(middle + 500), round((size[1] + height) / 2))
     dark = Image.blend(picture.image.crop(box).filter(ImageFilter.GaussianBlur(6)), Image.new("RGB", (box[2] - box[0], box[3] - box[1]), INK), 0.82)
     picture.image.paste(dark, box[:2])
@@ -138,7 +139,7 @@ def main():
     def frame(name):
         return args.frames / f"{name}.png"
 
-    titled(frame("cover"), full, 1.35, 300, ["See what is missing. Know where to look.", "No SKSE, light plugin"]).save(args.out, "nexus-cover")
+    titled(frame("cover"), full, 0.98, 372, ["See what is missing. Know where to look.", "No SKSE, light plugin"]).save(args.out, "nexus-cover")
     titled(frame("wide"), (1300, 372), 0.62, 92, ["See what is missing. Know where to look."]).save(args.out, "nexus-header")
     titled(frame("wide"), (1280, 400), 0.66, 98, ["See what is missing. Know where to look."]).save(args.out, "banner")
     Picture(frame("missing"), full).caption("Everything is still to be found", "15 glass casts wait where the trophies will go").save(args.out, "shelves-missing")

@@ -10,13 +10,16 @@ namespace TrophyPlaceholders.Meshes;
 internal static class GlassMesh
 {
     /// <summary>Share of what is behind that stays hidden.</summary>
-    public const float Opacity = 0.42f;
+    public const float Opacity = 0.32f;
 
     /// <summary>Reflections of the alchemy glass, over the whole shape.</summary>
     public const string Reflection = @"textures\cubemaps\ShinyGlass_e.dds", ReflectionMask = @"textures\White_em.dds";
 
+    /// <summary>Strong enough to pale the picture: a trophy of gold in glass must not pass for the real one.</summary>
+    private const float ReflectionStrength = 2f;
+
     /// <summary>The Cistern is dark: without a light of its own, the glass would not be seen on its shelf.</summary>
-    private const float LightRed = 0.55f, LightGreen = 0.75f, LightBlue = 1f, Light = 0.35f;
+    private const float LightRed = 0.55f, LightGreen = 0.75f, LightBlue = 1f, Light = 0.45f;
 
     /// <summary>Value of the fixed objects of the game that have a collision.</summary>
     public const uint FixedWithCollision = 0x82;
@@ -82,7 +85,7 @@ internal static class GlassMesh
         shader.shaderFlags1 = (shader.shaderFlags1 & VertexAlpha) | Specular | EnvironmentMapping | ReceiveShadows | OwnEmit | RemappableTextures | ZBufferTest;
         shader.shaderFlags2 = (shader.shaderFlags2 & (DoubleSided | VertexColours)) | ZBufferWrite | EnvironmentMapLightFade;
         shader.alpha = Opacity;
-        shader.environmentMapScale = 1;
+        shader.environmentMapScale = ReflectionStrength;
         shader.emissiveColor = new Vector3(LightRed, LightGreen, LightBlue);
         shader.emissiveMultiple = Light;
 

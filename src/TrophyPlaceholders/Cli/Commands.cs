@@ -70,6 +70,8 @@ internal sealed class Commands(Workspace workspace, CliArguments arguments)
         var sources = ScriptCompiler.Sources(workspace);
         var problems = PluginVerifier.Verify(plugin, sources.Select(ScriptSource.Read).ToDictionary(s => s.Name, StringComparer.OrdinalIgnoreCase))
             .Concat(TrophyCatalog.All.SelectMany(t => GlassVerifier.Verify(t.Mesh, File.ReadAllBytes(workspace.GlassPath(t)))))
+            .Concat(ScriptCompiler.Foreign(workspace).Select(s => $"{Relative(s)} : script étranger au mod"))
+            .Concat(File.ReadAllBytes(workspace.SequencePath).SequenceEqual(PluginBuilder.Sequence(plugin)) ? [] : [$"{Relative(workspace.SequencePath)} : quêtes de départ inexactes"])
             .Concat(sources.Where(IsStale).Select(s => $"{Path.GetFileName(s)} : modifié depuis sa compilation"))
             .ToList();
         foreach (var problem in problems)

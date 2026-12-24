@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 import bpy
+import numpy as np
 from mathutils import Euler, Matrix, Vector
 
 UNIT = 0.01
@@ -44,6 +45,39 @@ def texture_file(path):
     return None if not path else path[at:] if at >= 0 else "textures/" + path.lstrip("/")
 
 
+def surroundings(file):
+    """A cube map of the game (square DXT1 faces) as a panorama that the renderer can look up by direction."""
+    if file.name in bpy.data.images:
+        return bpy.data.images[file.name]
+    raw = file.read_bytes()
+    side, blocks = int.from_bytes(raw[16:20], "little"), int.from_bytes(raw[16:20], "little") // 4
+    if raw[84:88] != b"DXT1":
+        raise ValueError(f"{file.name}: DXT1 expected")
+    stride = (len(raw) - 128) // 6
+    faces = np.zeros((6, side, side, 3))
+    for f in range(6):
+        for b in range(blocks * blocks):
+            at = 128 + f * stride + b * 8
+            ends = [int.from_bytes(raw[at + i:at + i + 2], "little") for i in (0, 2)]
+            c0, c1 = (np.array([(c >> 11) / 31, (c >> 5 & 63) / 63, (c & 31) / 31]) for c in ends)
+            ramp = [c0, c1, (2 * c0 + c1) / 3, (c0 + 2 * c1) / 3] if ends[0] > ends[1] else [c0, c1, (c0 + c1) / 2, c0 * 0]
+            bits = int.from_bytes(raw[at + 4:at + 8], "little")
+            for i in range(16):
+                faces[f, b // blocks * 4 + i // 4, b % blocks * 4 + i % 4] = ramp[bits >> 2 * i & 3]
+    around, up = np.meshgrid((np.arange(256) + 0.5) / 256 * 2 * np.pi - np.pi, (np.arange(128) + 0.5) / 128 * np.pi - np.pi / 2)
+    ray = np.stack([np.cos(up) * np.cos(around), np.cos(up) * np.sin(around), np.sin(up)], -1)
+    axis = np.abs(ray).argmax(-1)
+    main = np.take_along_axis(ray, axis[..., None], -1)[..., 0]
+    across = np.where(axis == 0, ray[..., 1], ray[..., 0]) / np.abs(main)
+    along = np.where(axis == 2, ray[..., 1], ray[..., 2]) / np.abs(main)
+    column, row = (np.clip(((v + 1) / 2 * side).astype(int), 0, side - 1) for v in (across, along))
+    seen = faces[axis * 2 + (main < 0), row, column]
+    image = bpy.data.images.new(file.name, 256, 128)
+    image.pixels.foreach_set(np.concatenate([seen, np.ones((128, 256, 1))], -1).astype(np.float32).ravel())
+    image.pack()
+    return image
+
+
 class Materials:
     """One material for each distinct surface."""
 
@@ -56,7 +90,7 @@ class Materials:
             self.cache[key] = self.make(**surface)
         return self.cache[key]
 
-    def make(self, effect, diffuse, normal, glow, env_scale, env_mask, colours, vertex_alpha, own_emit, emissive, strength, gloss, specular, alpha, blend, cut):
+    def make(self, effect, diffuse, normal, glow, env_scale, env_map, env_mask, colours, vertex_alpha, own_emit, emissive, strength, gloss, specular, alpha, blend, cut):
         mat = bpy.data.materials.new("surface")
         mat.use_nodes = True
         nodes, links = mat.node_tree.nodes, mat.node_tree.links
@@ -101,6 +135,9 @@ class Materials:
             links.new(node("ShaderNodeMath", "MULTIPLY", opacity, alpha), bsdf.inputs["Alpha"])
             return mat
 
+        if not diffuse:  # the water of the basin
+            bsdf.inputs["Base Color"].default_value, bsdf.inputs["Roughness"].default_value = (0.006, 0.012, 0.011, 1), 0.08
+            return mat
         if isinstance(paint, bpy.types.NodeSocket):
             links.new(paint, bsdf.inputs["Base Color"])
         relief = picture(normal, False)
@@ -118,8 +155,16 @@ class Materials:
         level = min(1.0, specular) * 0.5
         glass = blend and env_scale and own_emit
         if glass:
+            # The game draws no back face. Seen here, they would make the glass look almost solid.
+            opacity = node("ShaderNodeMath", "MULTIPLY", opacity, node("ShaderNodeMath", "SUBTRACT", 1.0, nodes.new("ShaderNodeNewGeometry").outputs["Backfacing"]))
             bsdf.inputs["Roughness"].default_value = 0.12
-            bsdf.inputs["Specular IOR Level"].default_value = 0.8
+            bsdf.inputs["Specular IOR Level"].default_value = 0.5
+            # The game adds its picture of the surroundings to the colour, by the light that the shape gets.
+            around = nodes.new("ShaderNodeTexEnvironment")
+            around.image = surroundings(self.data / env_map)
+            links.new(nodes.new("ShaderNodeTexCoord").outputs["Reflection"], around.inputs["Vector"])
+            reflected = node("ShaderNodeVectorMath", "MULTIPLY", around.outputs["Color"], (env_scale,) * 3)
+            links.new(node("ShaderNodeVectorMath", "ADD", paint, reflected), bsdf.inputs["Base Color"])
             links.new(node("ShaderNodeVectorMath", "MULTIPLY", paint, emissive), bsdf.inputs["Emission Color"])
             bsdf.inputs["Emission Strength"].default_value = strength
         else:
@@ -205,6 +250,7 @@ class Meshes:
             "normal": None if f1 & F1_MODEL_NORMALS else swap[1] or maps.get("Normal"),
             "glow": maps.get("Glow") if f2 & F2_GLOW else None,
             "env_scale": round(p.Env_Map_Scale, 2) if f1 & F1_ENVMAP and not effect else 0,
+            "env_map": maps.get("EnvMap"),
             "env_mask": maps.get("EnvMask"),
             "colours": bool(f2 & F2_VERTEX_COLOURS and shape.properties.hasVertexColors),
             "vertex_alpha": bool(f1 & F1_VERTEX_ALPHA) and not f2 & F2_TREE,

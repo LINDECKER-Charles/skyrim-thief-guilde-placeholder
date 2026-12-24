@@ -1,3 +1,8 @@
 [
-  {"name": "shelves", "camera": [-1905, -1215, 118], "target": [-1838, -870, 88], "lens": 26, "ambient": 1.5, "fill": [[[-1880, -1120, 190], 60, [1, 0.8, 0.58]]], "exposure": 0.6}
+  {"name": "cover", "earned": ["BeeStatue", "Decanter", "ShippingMap", "ModelShip", "Candlestick", "DrinkingHorn", "GoldenShip"], "camera": [-1800, -1225, 150], "target": [-1942, -880, 86], "lens": 22, "ambient": 0.45, "exposure": 0.95, "fill": [[[-1890, -1130, 215], 45, [1, 0.74, 0.45]], [[-1690, -1000, 190], 14, [0.62, 0.8, 1]]]},
+  {"name": "wide", "size": [1920, 600], "earned": ["BeeStatue", "Decanter", "ShippingMap", "ModelShip", "Candlestick", "DrinkingHorn", "GoldenShip"], "camera": [-1800, -1225, 140], "target": [-1915, -880, 92], "lens": 21, "ambient": 0.45, "exposure": 0.95, "fill": [[[-1890, -1130, 215], 45, [1, 0.74, 0.45]], [[-1690, -1000, 190], 14, [0.62, 0.8, 1]]]},
+  {"name": "missing", "camera": [-1822, -1240, 156], "target": [-1838, -880, 74], "lens": 26, "ambient": 0.45, "exposure": 0.95, "fill": [[[-1890, -1130, 215], 45, [1, 0.74, 0.45]], [[-1690, -1000, 190], 14, [0.62, 0.8, 1]]]},
+  {"name": "progress", "earned": ["BeeStatue", "Decanter", "ShippingMap", "ModelShip", "Candlestick", "DrinkingHorn", "GoldenShip"], "camera": [-1822, -1240, 156], "target": [-1838, -880, 74], "lens": 26, "ambient": 0.45, "exposure": 0.95, "fill": [[[-1890, -1130, 215], 45, [1, 0.74, 0.45]], [[-1690, -1000, 190], 14, [0.62, 0.8, 1]]]},
+  {"name": "full", "earned": "all", "camera": [-1822, -1240, 156], "target": [-1838, -880, 74], "lens": 26, "ambient": 0.45, "exposure": 0.95, "fill": [[[-1890, -1130, 215], 45, [1, 0.74, 0.45]], [[-1690, -1000, 190], 14, [0.62, 0.8, 1]]]},
+  {"name": "close", "camera": [-1716, -915, 86], "target": [-1733, -815, 78], "lens": 42, "ambient": 0.45, "exposure": 0.95, "fill": [[[-1745, -930, 130], 7, [1, 0.78, 0.5]], [[-1690, -900, 110], 3, [0.62, 0.8, 1]]]}
 ]

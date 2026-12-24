@@ -46,7 +46,7 @@ Carte `chemin → scope` (Conventional Commits en français).
 | `tests/` | scope du code testé, sinon `test` |
 | `dist/` | `build(dist)` |
 | `README.md`, `README.fr.md` | `docs(readme)` |
-| `docs/images/`, `tools/visuals/` | `docs(images)` |
+| `docs/images/`, `tools/visuals/` | `(images)` |
 | `docs/nexus/` | `docs(nexus)` |
 | autres docs | `docs` |
 | `.github/workflows/`, `.github/dependabot.yml` | `ci` |

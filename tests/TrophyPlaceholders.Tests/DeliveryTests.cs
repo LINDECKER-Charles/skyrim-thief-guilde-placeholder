@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using TrophyPlaceholders.Deployment;
 using TrophyPlaceholders.Packaging;
+using TrophyPlaceholders.Papyrus;
 using TrophyPlaceholders.Trophies;
 
 namespace TrophyPlaceholders.Tests;
@@ -58,6 +59,20 @@ public class DeliveryTests
         Assert.Contains("Meshes/TGTP/BeeStatue.nif", refusal.Message, StringComparison.Ordinal);
         Assert.Contains("Scripts/B.pex", refusal.Message, StringComparison.Ordinal);
         Assert.False(Directory.Exists(workspace.ArtifactsDirectory));
+    }
+
+    /// <summary>A copy of a script of SkyUI would break every menu of the player.</summary>
+    [Fact]
+    public void A_script_of_another_mod_is_reported()
+    {
+        using var temp = new TempDirectory();
+        var workspace = Built(temp);
+        temp.File("source", "repo", "src", "Papyrus", "Stubs", "SKI_ConfigBase.psc");
+        Assert.Empty(ScriptCompiler.Foreign(workspace));
+
+        temp.File("pex", "repo", "dist", Workspace.ModName, "Scripts", "SKI_ConfigBase.pex");
+
+        Assert.EndsWith("SKI_ConfigBase.pex", Assert.Single(ScriptCompiler.Foreign(workspace)), StringComparison.Ordinal);
     }
 
     [Fact]

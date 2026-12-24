@@ -23,6 +23,9 @@ internal sealed record Workspace(string RepoRoot)
 
     public string PapyrusSourceDirectory => Path.Combine(RepoRoot, "src", "Papyrus");
 
+    /// <summary>Scripts of other mods, declared for the compiler. Never compiled nor shipped: a copy of ours would replace the real one.</summary>
+    public string PapyrusStubsDirectory => Path.Combine(PapyrusSourceDirectory, "Stubs");
+
     /// <summary>Built mod folder, which a mod manager installs as is.</summary>
     public string DistDirectory => Path.Combine(RepoRoot, "dist", ModName);
 

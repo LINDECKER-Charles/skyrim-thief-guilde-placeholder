@@ -5,19 +5,12 @@ Message Property KeptMessage Auto
 
 ; Both events matter, as for the objects that the base game holds still.
 Event OnLoad()
-	Hold()
+	TGTP_Room.Hold(Self)
 EndEvent
 
 Event OnCellAttach()
-	Hold()
+	TGTP_Room.Hold(Self)
 EndEvent
-
-; The model is the one of the object in the hand: without this, a blow would knock it off the shelf.
-Function Hold()
-	If Is3DLoaded()
-		SetMotionType(Motion_Keyframed, True)
-	EndIf
-EndFunction
 
 Event OnActivate(ObjectReference akActionRef)
 	If akActionRef == Game.GetPlayer()

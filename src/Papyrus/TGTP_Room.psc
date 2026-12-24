@@ -1,5 +1,5 @@
 ScriptName TGTP_Room Hidden
-{Puts an object of ours at the place of another one.}
+{Puts an object of ours at the place of another one, and keeps it there.}
 
 ; akPlace may be disabled, or stand in our own room at the coordinates it has in the Cistern: only its numbers are read. The move itself always aims at akAnchor.
 Function Bring(ObjectReference akWhat, ObjectReference akPlace, ObjectReference akAnchor) Global
@@ -18,6 +18,18 @@ Function Bring(ObjectReference akWhat, ObjectReference akPlace, ObjectReference 
 	If !Same
 		akWhat.MoveTo(akAnchor, X - akAnchor.GetPositionX(), Y - akAnchor.GetPositionY(), Z - akAnchor.GetPositionZ(), False)
 		akWhat.SetAngle(AngleX, AngleY, AngleZ)
+	EndIf
+EndFunction
+
+; A record of this plugin, by its number in it. A save made before the record existed may keep empty the property that names it.
+Form Function Ours(Int aiNumber) Global
+	Return Game.GetFormFromFile(aiNumber, "ThievesGuildTrophyPlaceholders.esp")
+EndFunction
+
+; Our copies have the model of the object in the hand: without this, a blow would knock them off the shelf.
+Function Hold(ObjectReference akWhat) Global
+	If akWhat.Is3DLoaded()
+		akWhat.SetMotionType(akWhat.Motion_Keyframed, True)
 	EndIf
 EndFunction
 

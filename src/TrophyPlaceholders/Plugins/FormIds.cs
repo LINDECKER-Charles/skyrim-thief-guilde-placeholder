@@ -13,6 +13,10 @@ internal static class FormIds
     public const uint KeptMessage = 0x804;
     public const uint LarcenyFoundMessage = 0x805;
     public const uint CrownFoundMessage = 0x806;
+    public const uint ShowHints = 0x807;
+    public const uint HintsOffMessage = 0x808;
+    public const uint AbsentMessage = 0x809;
+    public const uint Menu = 0x80A;
 
     /// <summary>Trophies the ranges below have room for.</summary>
     public const int MostTrophies = 0x20;
@@ -26,6 +30,14 @@ internal static class FormIds
     public static uint CopyReference(int trophy) => At(0x880, trophy);
 
     public static uint Hint(int trophy) => At(0x8A0, trophy);
+
+    public static uint LoanBase(int trophy) => At(0x8C0, trophy);
+
+    public static uint LoanReference(int trophy) => At(0x8E0, trophy);
+
+    public static uint SlotBase(int trophy) => At(0x900, trophy);
+
+    public static uint SlotReference(int trophy) => At(0x920, trophy);
 
     private static uint At(uint start, int trophy)
     {

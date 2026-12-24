@@ -10,8 +10,8 @@ namespace TrophyPlaceholders.Game;
 /// <summary>Where the base game puts something in the Cistern.</summary>
 internal sealed record Spot(Placement Placement, float? Scale);
 
-/// <summary>What the base game knows of a trophy: its place, its model, its bounds.</summary>
-internal sealed record VanillaTrophy(Trophy Trophy, Spot Spot, string Model, ObjectBounds Bounds);
+/// <summary>What the base game knows of a trophy: its place, the form that stands there, its model, its bounds.</summary>
+internal sealed record VanillaTrophy(Trophy Trophy, Spot Spot, FormKey Item, string Model, ObjectBounds Bounds);
 
 /// <summary>Reads the shelves in Skyrim.esm, and checks what the scripts rely on.</summary>
 internal static class ShelfReader
@@ -64,7 +64,7 @@ internal static class ShelfReader
         // The game forgets the apostrophe of "Barenziahs Crown".
         Require(gameName == trophy.Name || gameName == trophy.Name.Replace("'", string.Empty), $"{trophy.Name} : le jeu l'appelle « {gameName} »");
         Require(takeable == trophy.CanBeTakenBack, $"{trophy.Name} : le jeu {(takeable ? "permet" : "ne permet pas")} de le reprendre");
-        return new(trophy, SpotOf(original), model!.File.GivenPath, bounds.DeepCopy());
+        return new(trophy, SpotOf(original), item.FormKey, model!.File.GivenPath, bounds.DeepCopy());
     }
 
     private static IPlacedObjectGetter InCistern(ILinkCache<ISkyrimMod, ISkyrimModGetter> cache, FormKey key)

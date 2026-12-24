@@ -12,8 +12,8 @@ internal static class PluginVerifier
 {
     private const int Persistent = 0x400, InitiallyDisabled = 0x800;
 
-    /// <summary>Properties a script lives without: a trophy that has no copy, no progress or no message of its own.</summary>
-    private static readonly HashSet<string> Optional = new(StringComparer.OrdinalIgnoreCase) { "Trophy", "FoundHint", "Progress" };
+    /// <summary>Properties a script lives without: a trophy that has no copy, cannot be taken, has no progress or no message of its own.</summary>
+    private static readonly HashSet<string> Optional = new(StringComparer.OrdinalIgnoreCase) { "Trophy", "Loan", "Slot", "FoundHint", "Progress" };
 
     /// <param name="sources">Every script the mod ships, by name.</param>
     public static IReadOnlyList<string> Verify(ISkyrimModGetter plugin, IReadOnlyDictionary<string, ScriptSource> sources)
@@ -53,9 +53,15 @@ internal static class PluginVerifier
             {
                 CheckHidden(references.GetValueOrDefault(FormIds.CopyReference(i)), $"{trophy.Name} : copie");
             }
+
+            if (trophy.CanBeTakenBack)
+            {
+                CheckHidden(references.GetValueOrDefault(FormIds.LoanReference(i)), $"{trophy.Name} : copie à prendre");
+                CheckHidden(references.GetValueOrDefault(FormIds.SlotReference(i)), $"{trophy.Name} : place vide");
+            }
         }
 
-        foreach (var (owner, script) in Scripts(records))
+        foreach (var (owner, script) in Scripts(records).Where(s => s.Script.Name != SkyUi.PlayerAliasScript))
         {
             if (!sources.TryGetValue(script.Name, out var source))
             {

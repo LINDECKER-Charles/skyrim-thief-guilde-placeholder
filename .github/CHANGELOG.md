@@ -5,6 +5,22 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-24
+
+### Added
+
+- A page in the menu of SkyUI, with two settings. SkyUI is optional: without it, the console sets the same two globals.
+- *Show the hints* (`TGTP_ShowHints`, on by default). Off, a placeholder only tells that the Guild does not have the
+  trophy yet.
+- *Allow taking trophies back* (`TGTP_LockTrophies` at 0, off by default). A trophy taken leaves its glass on the shelf:
+  activate it with the item in your bag to put it back.
+
+### Changed
+
+- `set TGTP_LockTrophies to 0` lets you take the seven items given to Delvin Mallory, then put them back. The items of
+  the base game themselves come back with `set TGTP_LockTrophies to 2`, which is also the way to uninstall the mod.
+- The quest of the mod carries the same start flags as the quests of the game that start by themselves.
+
 ## [1.0.1] - 2026-12-24
 
 ### Changed

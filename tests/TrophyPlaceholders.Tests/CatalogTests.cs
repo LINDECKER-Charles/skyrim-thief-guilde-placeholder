@@ -36,8 +36,13 @@ public class CatalogTests
     public void Form_ids_are_unique_and_in_the_light_range()
     {
         var ids = Enumerable.Range(0, FormIds.MostTrophies)
-            .SelectMany(i => new[] { FormIds.GlassBase(i), FormIds.GlassReference(i), FormIds.CopyBase(i), FormIds.CopyReference(i), FormIds.Hint(i) })
-            .Concat([FormIds.Shelf, FormIds.LockTrophies, FormIds.Room, FormIds.Watcher, FormIds.KeptMessage, FormIds.LarcenyFoundMessage, FormIds.CrownFoundMessage])
+            .SelectMany(i => new[]
+            {
+                FormIds.GlassBase(i), FormIds.GlassReference(i), FormIds.CopyBase(i), FormIds.CopyReference(i), FormIds.Hint(i),
+                FormIds.LoanBase(i), FormIds.LoanReference(i), FormIds.SlotBase(i), FormIds.SlotReference(i),
+            })
+            .Concat([FormIds.Shelf, FormIds.LockTrophies, FormIds.Room, FormIds.Watcher, FormIds.KeptMessage, FormIds.LarcenyFoundMessage, FormIds.CrownFoundMessage,
+                FormIds.ShowHints, FormIds.HintsOffMessage, FormIds.AbsentMessage, FormIds.Menu])
             .ToList();
 
         Assert.Distinct(ids);

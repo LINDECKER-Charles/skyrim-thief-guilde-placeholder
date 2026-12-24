@@ -3,7 +3,8 @@
     blender -b --factory-startup --python cistern.py -- WORK SHOTS.json OUT_DIR [--draft] [--only a,b]
 
 PYNIFLY names the folder that holds io_scene_nifly. Each trophy is there twice, in glass and for real: a shot says which
-ones are earned. Units: 1 Blender metre = 100 game units.
+ones are earned. Next to each picture, a JSON file tells where its trophies stand on it: [left, top, right, bottom], from
+0 to 1. Units: 1 Blender metre = 100 game units.
 """
 import json
 import math
@@ -13,6 +14,7 @@ from pathlib import Path
 
 import bpy
 import numpy as np
+from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Euler, Matrix, Vector
 
 UNIT = 0.01
@@ -344,6 +346,12 @@ def set_up(scene, draft):
     scene.view_settings.view_transform = "AgX"
 
 
+def seen_at(camera, obj):
+    points = [world_to_camera_view(bpy.context.scene, camera, obj.matrix_world @ v.co) for v in obj.data.vertices]
+    across, down = [p.x for p in points], [1 - p.y for p in points]
+    return [round(v, 4) for v in (min(across), min(down), max(across), max(down))]
+
+
 def shoot(shot, trophies, camera, out, draft):
     scene = bpy.context.scene
     width, height = shot.get("size", [1920, 1080])
@@ -360,6 +368,7 @@ def shoot(shot, trophies, camera, out, draft):
     eye, look = Vector(shot["camera"]) * UNIT, Vector(shot["target"]) * UNIT
     camera.location, camera.rotation_euler = eye, (look - eye).to_track_quat("-Z", "Y").to_euler()
     camera.data.lens = shot.get("lens", 28)
+    camera.data.clip_start = shot.get("near", 10) * UNIT  # what stands closer is not drawn
     camera.data.shift_x, camera.data.shift_y = shot.get("shift", (0, 0))
     for lamp in [o for o in scene.objects if o.name.startswith("fill")]:
         bpy.data.objects.remove(lamp)
@@ -375,6 +384,8 @@ def shoot(shot, trophies, camera, out, draft):
     scene.view_settings.look = "AgX - Medium High Contrast"
     scene.render.filepath = str((out / f"{shot['name']}.png").resolve())
     bpy.ops.render.render(write_still=True)
+    places = {name: seen_at(camera, glass) for name, (glass, _) in trophies.items()}
+    (out / f"{shot['name']}.json").write_text(json.dumps(places, indent=1), encoding="utf-8")
     print(f"rendered {shot['name']}")
 
 

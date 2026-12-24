@@ -19,6 +19,13 @@ internal static class ScriptCompiler
     public static string PexPath(Workspace workspace, string source) =>
         Path.Combine(workspace.ScriptsDirectory, Path.GetFileNameWithoutExtension(source) + ".pex");
 
+    /// <summary>Scripts of the mod folder that are not ours. Shipped, they would replace those of the game or of another mod.</summary>
+    public static IReadOnlyList<string> Foreign(Workspace workspace)
+    {
+        var ours = Sources(workspace).Select(Path.GetFileNameWithoutExtension).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return [.. Directory.EnumerateFiles(workspace.ScriptsDirectory, "*", SearchOption.AllDirectories).Where(f => !ours.Contains(Path.GetFileNameWithoutExtension(f)))];
+    }
+
     /// <summary>Rebuilds the Scripts folder of the mod: compiled scripts and their sources.</summary>
     public static int Build(Workspace workspace, GameFolder game)
     {
@@ -83,7 +90,7 @@ internal static class ScriptCompiler
         [
             workspace.PapyrusSourceDirectory, "-all", "-q", "-op",
             $"-f={FlagsFileName}",
-            $"-i={workspace.PapyrusSourceDirectory};{workspace.VanillaSourcesDirectory}",
+            $"-i={workspace.PapyrusSourceDirectory};{workspace.PapyrusStubsDirectory};{workspace.VanillaSourcesDirectory}",
             $"-o={workspace.Fs.Check(workspace.ScriptsDirectory)}",
         ];
         foreach (var argument in arguments)

@@ -17,7 +17,13 @@ are versioned. The archive of the mod contains none of these images.
 | `shelves-missing.jpg` | 1920x1080 | the 15 glass casts |
 | `hint.jpg` | 1920x1080 | the message of the Queen Bee Statue, with the text of the plugin |
 | `shelves-progress.jpg` | 1920x1080 | some trophies earned, the others in glass |
+| `left-shelf.jpg`, `right-shelf.jpg` | 1920x1080 | each shelf in glass, with the text of its hints |
+| `bust-and-crown.jpg` | 1920x1080 | the Bust of the Gray Fox and Barenziah's Crown in glass, with their hints |
+| `menu.jpg` | 1920x1080 | the settings page, with the text of its script and the default settings |
 | `shelves-full.jpg` | 1920x1080 | the 15 trophies earned |
 
 **What differs from the game.** The renderer is Blender's Cycles, not the engine of the game: light bounces, materials
-are approximated, and a few fill lights are added. The message box of `hint.jpg` is drawn, not captured.
+are approximated, and a few fill lights are added. The message box of `hint.jpg` and the settings
+page of `menu.jpg` are drawn, not captured.
+
+The mark of the Guild, a ring in a diamond, is drawn by `compose.py` after the banners of the Cistern.

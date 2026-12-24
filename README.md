@@ -15,14 +15,21 @@ still bring back, as a see-through glass cast of the object.
   arrives.
 - **Know where to look.** Examine a placeholder: it names the quest and gives a small hint, without telling the story.
 - **Keep the shelves full.** An item given to Delvin Mallory stays on display. You cannot take it back to sell it again.
+- **Or change the rules.** A menu page hides the hints, or lets you take the trophies and put them back.
 
-No SKSE, no menu, no new quest in your journal. The plugin is light (ESL) and edits no record of the game.
+No SKSE needed, no new quest in your journal. The plugin is light (ESL) and edits no record of the game.
 
 ![The shelves at the start, with 15 glass casts](docs/images/shelves-missing.jpg)
 
 | Examining a cast | A few jobs later |
 |---|---|
 | ![The message of a cast: quest and hint](docs/images/hint.jpg) | ![Some trophies in place, the others in glass](docs/images/shelves-progress.jpg) |
+
+Every hint, shelf by shelf:
+
+| Left shelf | Right shelf | Bust and crown |
+|---|---|---|
+| ![The left shelf and its seven hints](docs/images/left-shelf.jpg) | ![The right shelf and its six hints](docs/images/right-shelf.jpg) | ![The bust, the crown and their hints](docs/images/bust-and-crown.jpg) |
 
 *Renders made in Blender from the files of the game, not in-game screenshots
 ([credits](docs/images/CREDITS.md)).*
@@ -38,22 +45,31 @@ No SKSE, no menu, no new quest in your journal. The plugin is light (ESL) and ed
 ## Installation
 
 Download the archive from the [releases](https://github.com/LINDECKER-Charles/skyrim-thief-guilde-placeholder/releases/latest) and install it with your mod manager. Its only
-requirement is Skyrim Special Edition, 1.5.97 or later. Its place in the load order does not matter.
+requirement is Skyrim Special Edition, 1.5.97 or later.
+[SkyUI](https://www.nexusmods.com/skyrimspecialedition/mods/12604) adds the settings page, and is optional.
+The place of the mod in the load order does not matter.
 
 You can add it to a save in progress: trophies that you have already earned are shown at once. If you took an item back
 from its shelf before, the shelf is filled again.
 
-## Taking the trophies back
+## Settings
 
-Some mods need the real items: the museum of
+With [SkyUI](https://www.nexusmods.com/skyrimspecialedition/mods/12604), open *Mod Configuration*, *Thieves Guild
+Trophies*. Without it, type the command in the console. The choice is kept in your save.
+
+| Setting | Default | Console |
+|---|---|---|
+| **Show the hints.** Off, a placeholder only tells that the Guild does not have the trophy yet. | On | `set TGTP_ShowHints to 0` (or `1`) |
+| **Allow taking trophies back.** On, the seven items given to Delvin Mallory can be taken from their shelf. | Off | `set TGTP_LockTrophies to 0` (or `1`) |
+
+![The settings page: hints on, taking trophies back off](docs/images/menu.jpg)
+
+A trophy that you take leaves its glass on the shelf. Activate that glass with the item in your bag to put it back,
+even once the setting is off again. The gifts for the odd jobs and the crown never leave, as in the base game.
+
+Some mods look for the items of the base game themselves: the museum of
 [Legacy of the Dragonborn](https://www.nexusmods.com/skyrimspecialedition/mods/11802), for example, collects them from
-these shelves. Type this in the console, and the rule of the base game is back a few seconds later:
-
-```
-set TGTP_LockTrophies to 0
-```
-
-`set TGTP_LockTrophies to 1` locks the shelves again. The choice is kept in your save.
+these shelves. `set TGTP_LockTrophies to 2` brings those very items back a few seconds later.
 
 ## Compatibility
 
@@ -68,8 +84,8 @@ set TGTP_LockTrophies to 0
 
 ## Uninstalling
 
-Go to the Cistern, type `set TGTP_LockTrophies to 0`, wait about ten seconds so that the items of the game come back,
-leave the Cistern and save. Then remove the mod.
+Go to the Cistern, type `set TGTP_LockTrophies to 2`, wait about ten seconds so that the items of the game come back,
+leave the Cistern and save. Then remove the mod. A trophy that you carry stays in your bag.
 
 ## Building it yourself
 

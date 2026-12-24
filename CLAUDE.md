@@ -1,7 +1,8 @@
 # Thieves Guild Trophy Placeholders — brief projet
 
-Petit mod Skyrim SE sans SKSE : sur les étagères de la Citerne (Guilde des voleurs), chaque trophée pas encore obtenu
-apparaît en verre ; l'examiner donne la quête et un indice ; un trophée remis à la Guilde ne peut plus être repris.
+Petit mod Skyrim SE sans SKSE (menu facultatif avec SkyUI) : sur les étagères de la Citerne (Guilde des voleurs), chaque
+trophée pas encore obtenu apparaît en verre ; l'examiner donne la quête et un indice ; un trophée remis à la Guilde ne peut
+plus être repris, sauf si le joueur le permet : il laisse alors sa place en verre, qui sert à le remettre.
 `ThievesGuildTrophyPlaceholders.esp` (ESL, seul master `Skyrim.esm`), préfixe `TGTP_`.
 
 ## Règles
@@ -20,7 +21,11 @@ apparaît en verre ; l'examiner donne la quête et un indice ; un trophée remis
 - L'alias du pichet de `TGREnablerHandler` pointe vers la chope et sa référence n'est pas persistante ; l'Unofficial
   Patch corrige les deux. D'où `Trophy.IsForgotten` et `Original` éventuellement vide dans `TGTP_Placeholder`.
 - Des mods changent le nombre de contrats de chaque cadeau : l'indice dit « usually », et les étapes font foi.
-- Legacy of the Dragonborn et les autres musées reprennent les objets de l'étagère : `set TGTP_LockTrophies to 0`.
+- Legacy of the Dragonborn et les autres musées reprennent les objets de l'étagère : `set TGTP_LockTrophies to 2`, qui rend
+  aussi l'étagère au jeu avant de retirer le mod. 0 prête nos copies, 1 verrouille.
+- Un trophée est chez la Guilde ou dans le sac, jamais les deux : `Replaced`, `Lent` et `Gone` de `TGTP_Placeholder`.
+- `TGTP_Menu` ne se charge pas sans SkyUI : rien d'autre ne doit dépendre de lui. Les scripts de SkyUI ne sont que déclarés,
+  dans `src/Papyrus/Stubs/` ; livrés, ils casseraient les menus de tous les mods.
 
 ## Commandes
 

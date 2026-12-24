@@ -10,7 +10,9 @@ Bug reports, compatibility reports and pull requests are welcome. Report a bug w
 - **No edit of a record of the game.** Our objects start in a room of their own and `TGTP_Shelf` moves them to the
   Cistern, so that the light, the music and the furniture of other mods stay as they are.
 - **FormIDs never move.** Saves keep them. A new trophy goes at the end of `TrophyCatalog.All`.
-- No SKSE.
+- No SKSE. The menu needs SkyUI, and nothing else in the mod may need the menu.
+- Scripts of other mods are declared in `src/Papyrus/Stubs`, for the compiler only. They never go to `dist/`: a copy of
+  ours would replace the real script.
 - Security issues are reported privately: see [SECURITY.md](../SECURITY.md).
 
 ## Build and test

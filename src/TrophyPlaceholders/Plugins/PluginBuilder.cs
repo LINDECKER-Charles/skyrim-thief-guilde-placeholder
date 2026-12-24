@@ -173,7 +173,8 @@ internal static class PluginBuilder
         plugin.Messages.Add(new Message(Form(id), SkyrimRelease.SkyrimSE)
         {
             EditorID = editorId,
-            Description = text,
+            // The messages of the game use no other line break.
+            Description = text.ReplaceLineEndings("\r\n"),
             Flags = isBox ? Message.Flag.MessageBox : 0,
             DisplayTime = isBox ? null : 2,
             INAM = new byte[sizeof(uint)],

@@ -1,0 +1,71 @@
+name: Nexus Mods
+
+# Adds the archive of a GitHub release to the Nexus Mods file of release/nexus.json, byte for byte, as soon as the
+# release is published. A version already on Nexus is never sent twice, so a failed run can be started again. The
+# publisher (Python standard library only) runs with the Nexus key alone: no write token, no third-party code.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version of ModVersion.Current, published as the GitHub release v<version>
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  nexus:
+    name: Nexus Mods
+    # A pre-release stays on GitHub: on Nexus it would replace the main file.
+    if: >-
+      vars.NEXUS_PUBLISH == 'true'
+      && ((github.event_name == 'release' && !github.event.release.prerelease) || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read # read the release
+    # Open to main and to the tags v*, which are the ref of a release. No required reviewer: a pending approval would
+    # hold the publication.
+    environment: nexus-mods
+    concurrency:
+      group: nexus
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || format('v{0}', inputs.version) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: release/.python-version
+
+      # The assets of the release: Nexus gets the very bytes of GitHub, checked against the SHA256SUMS.txt beside them.
+      - name: Download the release
+        run: |
+          if ! [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Version attendue sous la forme X.Y.Z : $TAG."
+            exit 1
+          fi
+          version="${TAG#v}"
+          archive="ThievesGuildTrophyPlaceholders-$version.zip"
+          folder="$RUNNER_TEMP/release"
+          gh release download "$TAG" --pattern SHA256SUMS.txt --pattern "$archive" --dir "$folder"
+          cd "$folder"
+          if ! awk -v name="$archive" '$2 == name { found = 1 } END { exit !found }' SHA256SUMS.txt; then
+            echo "::error::SHA256SUMS.txt de la release $TAG ne porte pas $archive."
+            exit 1
+          fi
+          sha256sum --check --strict SHA256SUMS.txt
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "ARCHIVE=$folder/$archive" >> "$GITHUB_ENV"
+
+      - name: Publish
+        env:
+          NEXUS_API_KEY: ${{ secrets.NEXUS_API_KEY }}
+        run: python -m release.nexus publish --version "$VERSION" --archive "$ARCHIVE"

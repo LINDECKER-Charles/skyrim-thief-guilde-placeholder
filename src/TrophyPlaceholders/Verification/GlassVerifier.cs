@@ -6,6 +6,13 @@ namespace TrophyPlaceholders.Verification;
 /// <summary>Reads a glass mesh back: see-through, still, and with nothing left of what moved the original.</summary>
 internal static class GlassVerifier
 {
+    /// <summary>All that a still object is made of. No controller, no interpolator, no skin, no particle.</summary>
+    private static readonly HashSet<string> Known =
+    [
+        "BSFadeNode", "NiNode", "BSOrderedNode", "BSTriShape", "BSLightingShaderProperty", "BSShaderTextureSet", "NiAlphaProperty",
+        "BSXFlags", "BSInvMarker", "bhkCollisionObject", "bhkRigidBody", "bhkConvexVerticesShape",
+    ];
+
     public static IReadOnlyList<string> Verify(string name, byte[] mesh)
     {
         using var nif = new NifFile(new vectoruchar(mesh));
@@ -21,7 +28,10 @@ internal static class GlassVerifier
         var header = nif.GetHeader();
         var blocks = GlassMesh.Blocks(header).ToList();
         Check(nif.IsValid() && !nif.HasUnknown(), "mesh illisible");
-        Check(!blocks.Any(b => b is NiTimeController or NiInterpolator), "contient encore une animation");
+
+        // The game follows the link of a forgotten animation, and crashes; the libraries that read meshes do not notice.
+        var foreign = blocks.Select(b => b.GetBlockName()).Distinct().Except(Known).ToList();
+        Check(foreign.Count == 0, $"blocs inattendus : {string.Join(", ", foreign)}");
         Check(blocks.OfType<BSXFlags>().All(f => f.integerData == GlassMesh.FixedWithCollision), "n'est pas déclaré fixe");
 
         var bodies = blocks.OfType<bhkRigidBody>().ToList();

@@ -60,6 +60,19 @@ public class GlassTests
     [Fact]
     public void An_item_is_not_glass() => Assert.NotEmpty(GlassVerifier.Verify("item", Item()));
 
+    /// <summary>The game follows it whatever the flags say.</summary>
+    [Fact]
+    public void An_animation_left_behind_is_reported()
+    {
+        using var nif = new NifFile(new vectoruchar(GlassMesh.Make(Item(), [])));
+        using var clock = new BSLightingShaderPropertyFloatController();
+        var header = nif.GetHeader();
+        var shader = (BSLightingShaderProperty)header.GetBlockById(header.GetBlockID(nif.GetShader(nif.GetShapes()[0])));
+        shader.controllerRef.index = header.AddBlock(clock.Clone());
+
+        Assert.Contains(GlassVerifier.Verify("glass", Save(nif)), p => p.Contains("BSLightingShaderPropertyFloatController", StringComparison.Ordinal));
+    }
+
     [Fact]
     public void Glass_keeps_the_pictures_of_the_item()
     {

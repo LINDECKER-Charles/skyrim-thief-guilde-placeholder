@@ -5,6 +5,12 @@ ObjectReference Property Original Auto
 {Object of the base game, which its quest enables on the shelf. None while it is out of memory: the pitcher is not persistent without the Unofficial Patch.}
 ObjectReference Property Trophy Auto
 {Copy that nobody can take, shown in place of the original. None when the original does the job by itself.}
+ObjectReference Property Loan Auto
+{Copy that the player can take. None when the base game gives no item to take.}
+ObjectReference Property Slot Auto
+{Glass cast left by a trophy that the player took: gives it its place back. None without Loan.}
+Form Property Item Auto
+{What the player carries once the trophy is taken. None without Loan.}
 Quest Property Source Auto
 Int Property EarnedStage Auto
 {Stage of the quest that puts the original on its shelf.}
@@ -15,9 +21,15 @@ Message Property FoundHint Auto
 {None when FoundStage is 0.}
 GlobalVariable Property Progress Auto
 {Number that the hint shows. May be None.}
+GlobalVariable Property ShowHints Auto
+{0: the message tells neither the quest nor the place.}
+Message Property HintsOff Auto
 
-; The original stood on its shelf, and gave way to the copy.
+; We hold the trophy: the original stood on its shelf and gave way to our copies, or the player brought it back. Whatever happens, it is either here or with the
+; player, never both.
 Bool Replaced = False
+; The player took it from us, and did not bring it back.
+Bool Lent = False
 
 Function Settle(ObjectReference akAnchor)
 	; The original waits at its exact place until it is earned, wherever another mod wants it. Later it may be in a bag or on the floor: the cast then keeps its own
@@ -30,26 +42,70 @@ Function Settle(ObjectReference akAnchor)
 	If Trophy
 		TGTP_Room.Bring(Trophy, Self, akAnchor)
 	EndIf
+	If Loan
+		TGTP_Room.Bring(Loan, Self, akAnchor)
+		TGTP_Room.Bring(Slot, Self, akAnchor)
+	EndIf
 EndFunction
 
 Bool Function IsEarned()
-	Return Replaced || Source.GetStageDone(EarnedStage) || (Original && Original.IsEnabled())
+	Return Replaced || Lent || Source.GetStageDone(EarnedStage) || (Original && Original.IsEnabled())
 EndFunction
 
-; Only while the Cistern is loaded: the cells of the objects are compared.
-Function Refresh(Bool abLocked)
+; Only while the Cistern is loaded: the cells of the objects are compared. aiRule is the value of TGTP_LockTrophies.
+Function Refresh(Int aiRule)
 	Bool Earned = IsEarned()
 	Show(Self, !Earned)
 	If !Trophy
 		Return
 	EndIf
-	If Earned && abLocked
-		Replace()
-		Show(Trophy, True)
-	Else
-		Show(Trophy, False)
-		PutBack()
+	If !Earned || aiRule == 2
+		ShowOnly(None)
+		GiveUp()
+		Return
 	EndIf
+	Replace()
+	Bool Free = Loan && aiRule == 0
+	If Lent || (Free && !Replaced)
+		; With the player, or taken before this mod came: the shelf has room for it.
+		ShowOnly(Slot)
+	ElseIf Free
+		ShowOnly(Loan)
+	Else
+		ShowOnly(Trophy)
+	EndIf
+EndFunction
+
+; At most one of ours at a time.
+Function ShowOnly(ObjectReference akWhich)
+	Show(Trophy, akWhich == Trophy)
+	If Loan
+		Show(Loan, akWhich == Loan)
+		Show(Slot, akWhich == Slot)
+	EndIf
+EndFunction
+
+; The state changes first: a second click finds nothing left to take, or to bring.
+Function Lend(ObjectReference akTo)
+	If Replaced
+		Replaced = False
+		Lent = True
+		ShowOnly(Slot)
+		akTo.AddItem(Item, 1)
+	EndIf
+EndFunction
+
+Bool Function TakeBack(ObjectReference akFrom)
+	If Replaced
+		Return True
+	EndIf
+	If akFrom.GetItemCount(Item) < 1
+		Return False
+	EndIf
+	Replaced = True
+	Lent = False
+	akFrom.RemoveItem(Item, 1, True)
+	Return True
 EndFunction
 
 ; An original that the player took before is left alone, wherever it is.
@@ -60,7 +116,8 @@ Function Replace()
 	EndIf
 EndFunction
 
-Function PutBack()
+; The mod is about to be removed: the shelf is the one of the base game again.
+Function GiveUp()
 	If Replaced && Original
 		Original.Enable()
 		Replaced = False
@@ -79,7 +136,9 @@ Event OnActivate(ObjectReference akActionRef)
 	If akActionRef != Game.GetPlayer()
 		Return
 	EndIf
-	If FoundHint && Source.GetStageDone(FoundStage)
+	If ShowHints && ShowHints.GetValue() == 0.0
+		HintsOff.Show()
+	ElseIf FoundHint && Source.GetStageDone(FoundStage)
 		FoundHint.Show()
 	ElseIf Progress
 		Hint.Show(Progress.GetValue())

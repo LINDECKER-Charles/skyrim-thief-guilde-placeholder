@@ -7,7 +7,9 @@ ObjectReference Property Watcher Auto
 ObjectReference Property Anchor Auto
 {Marker of the base game next to the shelves, always enabled.}
 GlobalVariable Property LockTrophies Auto
-{1: a trophy given to the Guild stays on its shelf. 0: it can be taken back, as in the base game.}
+{1: a trophy given to the Guild stays on its shelf. 0: it can be taken, then brought back. 2: the shelves of the base game, before the mod is removed.}
+Quest Property Menu Auto
+{Page of the mod in the menu of SkyUI. It does nothing without SkyUI.}
 
 ; Seconds between two looks at the quests: Delvin or Vex may be met in the Cistern itself.
 Float Property Interval = 5.0 AutoReadOnly
@@ -41,10 +43,10 @@ Event OnUpdate()
 EndEvent
 
 Function Refresh()
-	Bool Locked = LockTrophies.GetValue() != 0.0
+	Int Rule = LockTrophies.GetValueInt()
 	Int Index = Placeholders.Length
 	While Index > 0
 		Index -= 1
-		Placeholders[Index].Refresh(Locked)
+		Placeholders[Index].Refresh(Rule)
 	EndWhile
 EndFunction

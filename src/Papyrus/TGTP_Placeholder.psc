@@ -30,6 +30,8 @@ Message Property HintsOff Auto
 Bool Replaced = False
 ; The player took it from us, and did not bring it back.
 Bool Lent = False
+; The player had taken the original itself, then brought it back to us: only the item remains.
+Bool Gone = False
 
 Function Settle(ObjectReference akAnchor)
 	; The original waits at its exact place until it is earned, wherever another mod wants it. Later it may be in a bag or on the floor: the cast then keeps its own
@@ -102,6 +104,7 @@ Bool Function TakeBack(ObjectReference akFrom)
 	If akFrom.GetItemCount(Item) < 1
 		Return False
 	EndIf
+	Gone = Gone || !Lent
 	Replaced = True
 	Lent = False
 	akFrom.RemoveItem(Item, 1, True)
@@ -118,7 +121,10 @@ EndFunction
 
 ; The mod is about to be removed: the shelf is the one of the base game again.
 Function GiveUp()
-	If Replaced && Original
+	If Replaced && Gone
+		Replaced = False
+		Game.GetPlayer().AddItem(Item, 1)
+	ElseIf Replaced && Original
 		Original.Enable()
 		Replaced = False
 	EndIf

@@ -12,6 +12,7 @@ Rendus faits par `tools/visuals/` : chaque légende commence par « Illustration
 | 6 | `right-shelf.jpg` | Illustration: the right shelf, and what each cast says. |
 | 7 | `bust-and-crown.jpg` | Illustration: the Bust of the Gray Fox and Barenziah's Crown, with their hints. |
 | 8 | `shelves-full.jpg` | Illustration: the full collection. Nobody takes it off the shelves any more. |
+| 9 | `menu.jpg` | Illustration: the settings page. Hints on, taking trophies back off by default. |
 
 `nexus-header.jpg` va dans le champ *Header*. Il est sans titre : Nexus écrit le nom du mod par-dessus. `banner.jpg` ne sert qu'au README.
 

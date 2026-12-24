@@ -1,7 +1,9 @@
 # Page Nexus Mods
 
-Ce que contient chaque champ du formulaire « Add a mod » de Skyrim Special Edition. La page reste en **brouillon** : la
-publier est une décision du mainteneur.
+**La page est en ligne** : <https://www.nexusmods.com/skyrimspecialedition/mods/204924>, depuis le 2026-12-24. Les
+versions 1.0.0 et 1.1.0 ont été envoyées à la main ; les suivantes partent de la CI (« Versions suivantes »).
+
+Ce que contient chaque champ du formulaire de la page :
 
 | Champ | Valeur |
 |---|---|
@@ -21,6 +23,21 @@ publier est une décision du mainteneur.
 
 `ThievesGuildTrophyPlaceholders-<version>.zip`, pris sur la release GitHub `v<version>` et contrôlé avec
 `SHA256SUMS.txt`. Catégorie *Main*, description `file-description.txt`, téléchargement par gestionnaire de mods activé.
+
+## Versions suivantes
+
+1. Publier la release GitHub `v<version>` (`.github/CONTRIBUTING.md`, « Releases »).
+2. `nexus.yml` contrôle le SHA-256 de son archive et l'envoie sur Nexus : la version précédente est archivée, la version
+   du mod mise à jour et les lignes du changelog ajoutées. Une pré-release reste sur GitHub.
+3. Relire le run : une quarantaine antivirus y est signalée sans le faire échouer.
+4. Mettre à jour à la main ce qui a changé dans le résumé, la description et les images : la CI n'y touche pas.
+
+Relancer après un échec : `gh workflow run nexus.yml --ref main -f version=<version>`. Une version déjà sur Nexus ne
+repart jamais.
+
+Le workflow ne part que si l'environnement GitHub `nexus-mods`, ouvert à `main` et aux tags `v*`, porte le secret
+`NEXUS_API_KEY` (clé d'API du compte Nexus, tirée du coffre du mainteneur) et si la variable de dépôt `NEXUS_PUBLISH` vaut
+`true`. Les identifiants de `release/nexus.json` viennent de l'onglet *Advanced* du fichier.
 
 ## Permissions
 

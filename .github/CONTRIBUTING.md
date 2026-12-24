@@ -53,3 +53,10 @@ The version has one source, `ModVersion.Current`. A release is made on a machine
 1. Change `ModVersion.Current`, date the section of `.github/CHANGELOG.md`, run `build` and commit `dist/`.
 2. Merge to `main`, then run `package` there.
 3. `gh release create v<version> artifacts/ThievesGuildTrophyPlaceholders-<version>.zip artifacts/SHA256SUMS.txt`.
+4. Publishing the release starts `.github/workflows/nexus.yml`, which checks the SHA-256 of the archive and adds it to
+   the Nexus Mods file of `release/nexus.json`, with the changes of the version. A version already there is never sent
+   twice, a lower one is refused and a pre-release is never sent. After a failure:
+   `gh workflow run nexus.yml --ref main -f version=<version>`. The repository variable `NEXUS_PUBLISH` turns this off
+   when it is not `true`. The text and the pictures of the page stay manual (`docs/nexus/`).
+
+The publisher only needs Python: `python -m unittest discover -s release/tests -t .`

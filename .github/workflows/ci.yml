@@ -1,7 +1,7 @@
 name: CI
 
 # Builds and tests every push and pull request. Releases are made on the maintainer's machine: the glass meshes come
-# from the archives of the game, which CI does not have.
+# from the archives of the game, which CI does not have. nexus.yml then sends them to Nexus Mods.
 on:
   push:
     branches: [main]
@@ -39,3 +39,25 @@ jobs:
 
       # Meshes made from scratch, plus the committed plugin and scripts: no game file.
       - run: dotnet test --solution ThievesGuildTrophyPlaceholders.slnx -c Release --no-build
+
+  # Offline: a version that Nexus Mods would refuse, or without its section in CHANGELOG.md, fails on its pull request.
+  nexus-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: release/.python-version
+
+      - run: python -m unittest discover --start-directory release/tests --top-level-directory .
+
+      - name: Check the current version
+        run: |
+          version=$(sed -nE 's/.*string Current = "([^"]+)";.*/\1/p' src/TrophyPlaceholders/Packaging/ModVersion.cs)
+          python -m release.nexus check --version "$version"

@@ -9,8 +9,9 @@ The Thieves Guild keeps its trophies on two shelves of the Cistern, and nothing 
 [*][b]See what is missing.[/b] 15 glass casts stand where the trophies will go. Each one leaves when its trophy arrives.
 [*][b]Know where to look.[/b] Examine a cast: it names the quest and gives a small hint, without telling the story. For the odd jobs and the stones of Barenziah, it also shows how many you have done or found.
 [*][b]Keep the shelves full.[/b] In the base game, you can take the items given to Delvin Mallory back from the shelf and sell them again. Here, they stay on display.
+[*][b]Or change the rules.[/b] With SkyUI, a menu page hides the hints, or lets you take the trophies and put them back.
 [/list]
-No SKSE, no menu, no new quest in your journal.
+No SKSE needed, no new quest in your journal.
 
 [center][img]https://raw.githubusercontent.com/LINDECKER-Charles/skyrim-thief-guilde-placeholder/main/docs/images/shelves-missing.jpg[/img]
 [i]Illustration: the shelves at the start. Everything is still to be found.[/i][/center]
@@ -20,6 +21,15 @@ No SKSE, no menu, no new quest in your journal.
 
 [center][img]https://raw.githubusercontent.com/LINDECKER-Charles/skyrim-thief-guilde-placeholder/main/docs/images/shelves-progress.jpg[/img]
 [i]Illustration: a few jobs later, the first trophies have taken their place.[/i][/center]
+
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/skyrim-thief-guilde-placeholder/main/docs/images/left-shelf.jpg[/img]
+[i]Illustration: the left shelf, and what each cast says.[/i][/center]
+
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/skyrim-thief-guilde-placeholder/main/docs/images/right-shelf.jpg[/img]
+[i]Illustration: the right shelf, and what each cast says.[/i][/center]
+
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/skyrim-thief-guilde-placeholder/main/docs/images/bust-and-crown.jpg[/img]
+[i]Illustration: the Bust of the Gray Fox and Barenziah's Crown, with their hints.[/i][/center]
 
 [line]
 
@@ -31,14 +41,20 @@ No SKSE, no menu, no new quest in your journal.
 [/list]
 
 [size=5][b]Requirements and installation[/b][/size]
-Skyrim Special Edition or Anniversary Edition, 1.5.97 or later. Nothing else. Install it with your mod manager; its place in the load order does not matter.
+Skyrim Special Edition or Anniversary Edition, 1.5.97 or later. SkyUI adds the settings page, and is optional. Install it with your mod manager; its place in the load order does not matter.
 
 You can add it to a save in progress: trophies that you have already earned are shown at once. If you took an item back from its shelf before, the shelf is filled again.
 
-[size=5][b]Museums, and taking the trophies back[/b][/size]
-Some mods need the real items: the museum of Legacy of the Dragonborn, for example, collects them from these shelves. Type this in the console, and the rule of the base game is back a few seconds later:
-[code]set TGTP_LockTrophies to 0[/code]
-Use 1 to lock the shelves again. The choice is kept in your save.
+[size=5][b]Settings[/b][/size]
+With SkyUI, open Mod Configuration, then Thieves Guild Trophies. Without it, type the command in the console. The choice is kept in your save.
+[list]
+[*][b]Show the hints[/b] (on by default). Off, a cast only tells that the Guild does not have the trophy yet. Console: [font=Courier New]set TGTP_ShowHints to 0[/font], or 1.
+[*][b]Allow taking trophies back[/b] (off by default). On, the seven items given to Delvin Mallory can be taken from their shelf. Console: [font=Courier New]set TGTP_LockTrophies to 0[/font], or 1.
+[/list]
+A trophy that you take leaves its glass on the shelf. Activate that glass with the item in your bag to put it back, even once the setting is off again. The gifts for the odd jobs and the crown never leave, as in the base game.
+
+[b]Museums:[/b] some mods look for the items of the base game themselves. The museum of Legacy of the Dragonborn, for example, collects them from these shelves. This command brings those very items back a few seconds later:
+[code]set TGTP_LockTrophies to 2[/code]
 
 [size=5][b]Compatibility[/b][/size]
 [list]
@@ -49,7 +65,7 @@ Use 1 to lock the shelves again. The choice is kept in your save.
 [/list]
 
 [size=5][b]Uninstalling[/b][/size]
-Go to the Cistern, type [font=Courier New]set TGTP_LockTrophies to 0[/font], wait about ten seconds so that the items of the game come back, leave the Cistern and save. Then remove the mod.
+Go to the Cistern, type [font=Courier New]set TGTP_LockTrophies to 2[/font], wait about ten seconds so that the items of the game come back, leave the Cistern and save. Then remove the mod.
 
 [line]
 

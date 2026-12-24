@@ -8,11 +8,11 @@ publier est une décision du mainteneur.
 | Mod name | `Thieves Guild Trophy Placeholders` |
 | Category | *Guilds/Factions* |
 | Language | English |
-| Version | `1.0.1` |
+| Version | `1.1.0` |
 | Adult content | non |
 | Brief overview | `summary.txt` (350 caractères au plus) |
 | Description | `description.bbcode`, collée dans l'éditeur en mode BBCode |
-| Requirements | aucun |
+| Requirements | SkyUI (12604), avec la note « Optional: only for the settings page. » |
 | Tags | *Gameplay*, *Quality of Life* |
 | Header | `../images/nexus-header.jpg` |
 | Images | `screenshots.md` |

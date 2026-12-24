@@ -13,7 +13,8 @@ python tools/visuals/compose.py
    textures they name.
 2. `cistern.py` assembles the room and renders the views of `shots.json`. Each trophy is there in glass and for real:
    `earned` lists the real ones, or says `all`. `--draft` is small and quick, `--only a,b` limits the views.
-3. `compose.py` adds the titles, the captions and the message of a hint, whose text comes from the plugin.
+3. `compose.py` adds the titles, the captions, the hints, whose text comes from the plugin, and the settings page, drawn
+   from its script.
 
 Needs the build of the mod, Python 3.13 with Pillow, Blender 5.1 with an OptiX graphics card, and
 [PyNifly](https://github.com/BadDogSkyrim/PyNifly) (`PYNIFLY`: the folder that holds `io_scene_nifly`).

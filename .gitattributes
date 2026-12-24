@@ -1,2 +1,10 @@
-# Auto detect text files and perform LF normalization
 * text=auto
+
+# Plugins, compiled scripts and pictures: never normalize line endings
+*.esp binary
+*.pex binary
+*.jpg binary
+*.png binary
+
+# The built mod folder is kept byte for byte
+dist/** -text

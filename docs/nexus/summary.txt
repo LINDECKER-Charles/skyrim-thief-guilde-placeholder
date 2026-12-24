@@ -1,0 +1,1 @@
+Every trophy you can bring back to the Thieves Guild waits on its shelf as a see-through glass cast. Examine one to learn its quest, with a small hint. Once given to Delvin, a trophy stays on display: no more taking it back to sell it twice. No SKSE, light plugin, no edit of the Cistern.

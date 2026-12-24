@@ -1,0 +1,45 @@
+name: Bug report
+description: A placeholder that is missing, misplaced or wrong, or a trophy that does not stay
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Mod version
+    validations:
+      required: true
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game version
+      options:
+        - "1.5.97"
+        - 1.6.x or later
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and on which trophy
+    validations:
+      required: true
+  - type: dropdown
+    id: save
+    attributes:
+      label: Save
+      options:
+        - New game
+        - Mod added to a save in progress
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Mods that change the Ragged Flagon, the Cistern or the Thieves Guild quests
+      description: Overhauls of the Cistern, museums, quest changes, Unofficial Patch...
+  - type: textarea
+    id: log
+    attributes:
+      label: "Papyrus log lines containing `TGTP_`"
+      render: text

@@ -1,0 +1,23 @@
+# Image credits
+
+The images of this folder are **renders, not in-game screenshots**. [`tools/visuals/`](../../tools/visuals/README.md)
+reads an installed copy of **The Elder Scrolls V: Skyrim Special Edition** on the maintainer's machine, assembles the
+Cistern in Blender at the positions of `Skyrim.esm`, adds the glass casts of the built mod, and lays the titles over the
+view. Each image says so in a corner.
+
+The meshes and the textures of the game belong to Bethesda Game Studios. No file of the game is in this repository, not
+even in converted form: the tools copy what they need into the git-ignored `work/` folder, and only the rendered images
+are versioned. The archive of the mod contains none of these images.
+
+| File | Size | Content |
+|---|---|---|
+| `banner.jpg` | 1280x400 | the shelves, title of the mod |
+| `nexus-cover.jpg` | 1920x1080 | the shelves, title of the mod |
+| `nexus-header.jpg` | 1300x372 | the shelves, title of the mod |
+| `shelves-missing.jpg` | 1920x1080 | the 15 glass casts |
+| `hint.jpg` | 1920x1080 | the message of the Queen Bee Statue, with the text of the plugin |
+| `shelves-progress.jpg` | 1920x1080 | some trophies earned, the others in glass |
+| `shelves-full.jpg` | 1920x1080 | the 15 trophies earned |
+
+**What differs from the game.** The renderer is Blender's Cycles, not the engine of the game: light bounces, materials
+are approximated, and a few fill lights are added. The message box of `hint.jpg` is drawn, not captured.

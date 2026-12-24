@@ -3,23 +3,31 @@ using nifly;
 namespace TrophyPlaceholders.Meshes;
 
 /// <summary>
-/// Turns a mesh of the base game into its glass twin: same shapes and same pictures, see-through, with the reflections of
-/// the glass of the game and a faint cold light of its own. Nothing moves it, and it stops nobody: only the crosshair
-/// meets it.
+/// Turns a mesh of the base game into its glass twin: same shapes and same relief, see-through and without a colour of its
+/// own, with the reflections of the glass of the game and a faint cold light. Nothing moves it, and it stops nobody: only
+/// the crosshair meets it.
 /// </summary>
 internal static class GlassMesh
 {
     /// <summary>Share of what is behind that stays hidden.</summary>
-    public const float Opacity = 0.32f;
+    public const float Opacity = 0.22f;
+
+    /// <summary>A plain dark blue-grey of the game, in place of the picture: gold in glass must not pass for gold. A lighter one looks like china.</summary>
+    public const string Picture = @"textures\effects\IceSpellDiffuseColor.dds";
 
     /// <summary>Reflections of the alchemy glass, over the whole shape.</summary>
     public const string Reflection = @"textures\cubemaps\ShinyGlass_e.dds", ReflectionMask = @"textures\White_em.dds";
 
-    /// <summary>Strong enough to pale the picture: a trophy of gold in glass must not pass for the real one.</summary>
-    private const float ReflectionStrength = 2f;
+    private const float ReflectionStrength = 3f;
 
     /// <summary>The Cistern is dark: without a light of its own, the glass would not be seen on its shelf.</summary>
-    private const float LightRed = 0.55f, LightGreen = 0.75f, LightBlue = 1f, Light = 0.45f;
+    private const float LightRed = 0.55f, LightGreen = 0.75f, LightBlue = 1f, Light = 1f;
+
+    /// <summary>
+    /// A shape cut out by its picture needs it for its outline: the map, the label of the decanter. This tint brings the
+    /// picture down to the plain one, so that the drawing is left as an engraving.
+    /// </summary>
+    private const float EngravedRed = 0.43f, EngravedGreen = 0.55f, EngravedBlue = 0.62f;
 
     /// <summary>Value of the fixed objects of the game that have a collision.</summary>
     public const uint FixedWithCollision = 0x82;
@@ -33,8 +41,11 @@ internal static class GlassMesh
     public const ushort Blended = 0x10ED, BlendedAndCut = 0x12ED;
     private const ushort Cut = 0x0200;
 
-    private const uint Specular = 1, VertexAlpha = 1 << 3, EnvironmentMapping = 1 << 7, ReceiveShadows = 1 << 8, OwnEmit = 1 << 22, RemappableTextures = 1 << 25, ZBufferTest = 1u << 31;
-    private const uint ZBufferWrite = 1, DoubleSided = 1 << 4, VertexColours = 1 << 5, EnvironmentMapLightFade = 1 << 15;
+    /// <summary>The colours painted on the shape itself: the gold and the jewels are there as much as in the pictures.</summary>
+    public const uint VertexColours = 1 << 5;
+
+    private const uint Specular = 1, EnvironmentMapping = 1 << 7, ReceiveShadows = 1 << 8, OwnEmit = 1 << 22, RemappableTextures = 1 << 25, ZBufferTest = 1u << 31;
+    private const uint ZBufferWrite = 1, DoubleSided = 1 << 4, EnvironmentMapLightFade = 1 << 15;
     private const uint ColourSlot = 0, NormalSlot = 1, ReflectionSlot = 4, MaskSlot = 5, TextureSlots = 9;
 
     /// <summary>Game units in a Havok unit, and thickness of the skin Havok keeps around a hull.</summary>
@@ -82,12 +93,14 @@ internal static class GlassMesh
 
         shader.controllerRef.Clear();
         shader.SetShaderType(EnvironmentMap);
-        shader.shaderFlags1 = (shader.shaderFlags1 & VertexAlpha) | Specular | EnvironmentMapping | ReceiveShadows | OwnEmit | RemappableTextures | ZBufferTest;
-        shader.shaderFlags2 = (shader.shaderFlags2 & (DoubleSided | VertexColours)) | ZBufferWrite | EnvironmentMapLightFade;
+        shader.shaderFlags1 = Specular | EnvironmentMapping | ReceiveShadows | OwnEmit | RemappableTextures | ZBufferTest;
+        shader.shaderFlags2 = (shader.shaderFlags2 & DoubleSided) | ZBufferWrite | EnvironmentMapLightFade;
         shader.alpha = Opacity;
         shader.environmentMapScale = ReflectionStrength;
         shader.emissiveColor = new Vector3(LightRed, LightGreen, LightBlue);
         shader.emissiveMultiple = Light;
+        shader.specularColor = new Vector3(1, 1, 1);
+        shader.specularStrength = 1;
 
         for (uint slot = 0; slot < TextureSlots; slot++)
         {
@@ -99,14 +112,37 @@ internal static class GlassMesh
 
         nif.SetTextureSlot(shape, Reflection, ReflectionSlot);
         nif.SetTextureSlot(shape, ReflectionMask, MaskSlot);
-        Blend(nif, shape);
+        var isCut = nif.GetAlphaProperty(shape) is { } known && (known.flags & Cut) != 0;
+        if (isCut)
+        {
+            Engrave(nif, shape, shader);
+        }
+        else
+        {
+            nif.SetTextureSlot(shape, Picture, ColourSlot);
+            shape.SetVertexColors(false);
+        }
+
+        Blend(nif, shape, isCut);
     }
 
+    private static void Engrave(NifFile nif, NiShape shape, BSLightingShaderProperty shader)
+    {
+        using var tint = new Color4(EngravedRed, EngravedGreen, EngravedBlue, 1);
+        using var colours = new vectorColor4(Enumerable.Repeat(tint, shape.GetNumVertices()));
+        shape.SetVertexColors(true);
+        nif.SetColorsForShape(shape, colours);
+        shader.shaderFlags2 |= VertexColours;
+    }
+
+    /// <summary>The mesh keeps its colours in bytes.</summary>
+    public static bool IsEngraving(Color4 colour) =>
+        Math.Abs(colour.r - EngravedRed) < 0.01f && Math.Abs(colour.g - EngravedGreen) < 0.01f && Math.Abs(colour.b - EngravedBlue) < 0.01f;
+
     /// <summary>A shape cut out by its picture stays so. The game compares the opacity of the whole material: the limit follows it.</summary>
-    private static void Blend(NifFile nif, NiShape shape)
+    private static void Blend(NifFile nif, NiShape shape, bool isCut)
     {
         var known = nif.GetAlphaProperty(shape);
-        var isCut = known is not null && (known.flags & Cut) != 0;
         using var alpha = new NiAlphaProperty
         {
             flags = isCut ? BlendedAndCut : Blended,

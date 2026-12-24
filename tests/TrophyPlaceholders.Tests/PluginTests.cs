@@ -68,9 +68,28 @@ public class PluginTests
 
         for (var i = 0; i < TrophyCatalog.All.Count; i++)
         {
-            var item = Assert.Single(references[FormIds.GlassReference(i)].VirtualMachineAdapter!.Scripts).Properties.OfType<IScriptObjectPropertyGetter>().SingleOrDefault(p => p.Name == "Item");
-            Assert.Equal(TrophyCatalog.All[i].CanBeTakenBack ? Vanilla.Form(ItemOf(i)) : null, item?.Object.FormKey);
+            if (TrophyCatalog.All[i].CanBeTakenBack)
+            {
+                var script = Assert.Single(references[FormIds.LoanReference(i)].VirtualMachineAdapter!.Scripts);
+                Assert.Equal(Vanilla.Form(ItemOf(i)), script.Properties.OfType<IScriptObjectPropertyGetter>().Single(p => p.Name == "Item").Object.FormKey);
+            }
         }
+    }
+
+    /// <summary>An older save may leave a new property empty: the scripts then look for the record by its number.</summary>
+    [Fact]
+    public void The_scripts_name_our_records_by_their_real_numbers()
+    {
+        string Script(string name) => File.ReadAllText(Path.Combine(Repo.PapyrusSourceDirectory, name + ".psc"));
+        var placeholder = Script("TGTP_Placeholder");
+
+        Assert.Contains($"\"{Workspace.PluginFileName}\"", Script("TGTP_Room"), StringComparison.Ordinal);
+        Assert.Contains($"Menu = TGTP_Room.Ours(0x{FormIds.Menu:X3}) as Quest", Script("TGTP_Shelf"), StringComparison.Ordinal);
+        Assert.Contains($"ShowHints = TGTP_Room.Ours(0x{FormIds.ShowHints:X3})", placeholder, StringComparison.Ordinal);
+        Assert.Contains($"HintsOff = TGTP_Room.Ours(0x{FormIds.HintsOffMessage:X3})", placeholder, StringComparison.Ordinal);
+        Assert.Contains($"Loan = TGTP_Room.Ours(0x{FormIds.LoanReference(0):X3} + aiIndex)", placeholder, StringComparison.Ordinal);
+        Assert.Contains($"Slot = TGTP_Room.Ours(0x{FormIds.SlotReference(0):X3} + aiIndex)", placeholder, StringComparison.Ordinal);
+        Assert.All(TrophyCatalog.All, t => Assert.Equal(t.CanBeTakenBack, t.HasCopy && t.FoundStage != 0));
     }
 
     /// <summary>Hints shown and shelves locked, unless the player says otherwise.</summary>

@@ -69,7 +69,6 @@ internal static class PluginBuilder
             trophy.HasCopy ? Object("Trophy", Form(FormIds.CopyReference(index))) : null,
             trophy.CanBeTakenBack ? Object("Loan", Form(FormIds.LoanReference(index))) : null,
             trophy.CanBeTakenBack ? Object("Slot", Form(FormIds.SlotReference(index))) : null,
-            trophy.CanBeTakenBack ? Object("Item", vanilla.Item) : null,
             Object("Source", ShelfReader.QuestOf(trophy.Source)),
             Int("EarnedStage", trophy.EarnedStage),
             Int("FoundStage", trophy.FoundStage),
@@ -101,7 +100,7 @@ internal static class PluginBuilder
 
         var loan = AddActivator(plugin, FormIds.LoanBase(index), $"TGTP_{trophy.Mesh}Loan", trophy.Name, Take, vanilla.Model, vanilla.Bounds);
         room.Persistent.Add(Reference(FormIds.LoanReference(index), $"TGTP_{trophy.Mesh}LoanRef", loan, vanilla.Spot, InitiallyDisabled | DoNotSettle,
-            Script("TGTP_Loan", placeholder)));
+            Script("TGTP_Loan", placeholder, Object("Item", vanilla.Item))));
 
         var slot = AddActivator(plugin, FormIds.SlotBase(index), $"TGTP_{trophy.Mesh}Slot", trophy.Name, PutBack, Workspace.GlassModel(trophy), vanilla.Bounds);
         room.Persistent.Add(Reference(FormIds.SlotReference(index), $"TGTP_{trophy.Mesh}SlotRef", slot, vanilla.Spot, InitiallyDisabled,

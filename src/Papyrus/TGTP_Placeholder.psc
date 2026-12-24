@@ -6,11 +6,9 @@ ObjectReference Property Original Auto
 ObjectReference Property Trophy Auto
 {Copy that nobody can take, shown in place of the original. None when the original does the job by itself.}
 ObjectReference Property Loan Auto
-{Copy that the player can take. None when the base game gives no item to take.}
+{Copy that the player can take, a TGTP_Loan. None when the base game gives no item to take.}
 ObjectReference Property Slot Auto
 {Glass cast left by a trophy that the player took: gives it its place back. None without Loan.}
-Form Property Item Auto
-{What the player carries once the trophy is taken. None without Loan.}
 Quest Property Source Auto
 Int Property EarnedStage Auto
 {Stage of the quest that puts the original on its shelf.}
@@ -33,6 +31,19 @@ Bool Lent = False
 ; The player had taken the original itself, then brought it back to us: only the item remains.
 Bool Gone = False
 
+; For a save made by version 1.0, which had none of these. aiIndex is the place of the trophy in the catalogue.
+Function Complete(Int aiIndex)
+	If !ShowHints
+		ShowHints = TGTP_Room.Ours(0x807) as GlobalVariable
+		HintsOff = TGTP_Room.Ours(0x808) as Message
+	EndIf
+	; The stolen items alone have a stage of their own once found, and a copy.
+	If !Loan && Trophy && FoundStage != 0
+		Loan = TGTP_Room.Ours(0x8E0 + aiIndex) as ObjectReference
+		Slot = TGTP_Room.Ours(0x920 + aiIndex) as ObjectReference
+	EndIf
+EndFunction
+
 Function Settle(ObjectReference akAnchor)
 	; The original waits at its exact place until it is earned, wherever another mod wants it. Later it may be in a bag or on the floor: the cast then keeps its own
 	; place, which is the one of the base game as long as it has not left our room.
@@ -44,7 +55,7 @@ Function Settle(ObjectReference akAnchor)
 	If Trophy
 		TGTP_Room.Bring(Trophy, Self, akAnchor)
 	EndIf
-	If Loan
+	If Loan && Slot
 		TGTP_Room.Bring(Loan, Self, akAnchor)
 		TGTP_Room.Bring(Slot, Self, akAnchor)
 	EndIf
@@ -67,7 +78,7 @@ Function Refresh(Int aiRule)
 		Return
 	EndIf
 	Replace()
-	Bool Free = Loan && aiRule == 0
+	Bool Free = Loan && Slot && aiRule == 0
 	If Lent || (Free && !Replaced)
 		; With the player, or taken before this mod came: the shelf has room for it.
 		ShowOnly(Slot)
@@ -81,10 +92,15 @@ EndFunction
 ; At most one of ours at a time.
 Function ShowOnly(ObjectReference akWhich)
 	Show(Trophy, akWhich == Trophy)
-	If Loan
+	If Loan && Slot
 		Show(Loan, akWhich == Loan)
 		Show(Slot, akWhich == Slot)
 	EndIf
+EndFunction
+
+; What the player carries once the trophy is taken.
+Form Function Item()
+	Return (Loan as TGTP_Loan).Item
 EndFunction
 
 ; The state changes first: a second click finds nothing left to take, or to bring.
@@ -93,7 +109,7 @@ Function Lend(ObjectReference akTo)
 		Replaced = False
 		Lent = True
 		ShowOnly(Slot)
-		akTo.AddItem(Item, 1)
+		akTo.AddItem(Item(), 1)
 	EndIf
 EndFunction
 
@@ -101,13 +117,13 @@ Bool Function TakeBack(ObjectReference akFrom)
 	If Replaced
 		Return True
 	EndIf
-	If akFrom.GetItemCount(Item) < 1
+	If akFrom.GetItemCount(Item()) < 1
 		Return False
 	EndIf
 	Gone = Gone || !Lent
 	Replaced = True
 	Lent = False
-	akFrom.RemoveItem(Item, 1, True)
+	akFrom.RemoveItem(Item(), 1, True)
 	Return True
 EndFunction
 
@@ -123,7 +139,7 @@ EndFunction
 Function GiveUp()
 	If Replaced && Gone
 		Replaced = False
-		Game.GetPlayer().AddItem(Item, 1)
+		Game.GetPlayer().AddItem(Item(), 1)
 	ElseIf Replaced && Original
 		Original.Enable()
 		Replaced = False

@@ -58,6 +58,6 @@ State Taking
 	EndEvent
 
 	Event OnHighlightST()
-		SetInfoText("On: the seven items given to Delvin Mallory can be taken from their shelf. Examine the glass they leave to put them back.\nOff: they stay on display. The gifts of the Guild and the crown never leave.")
+		SetInfoText("On: the seven items given to Delvin Mallory can be taken from their shelf. Activate the glass they leave to put them back.\nOff: they stay on display. The gifts of the Guild and the crown never leave.")
 	EndEvent
 EndState

@@ -10,7 +10,7 @@ Rendus faits par `tools/visuals/` : chaque légende commence par « Illustration
 | 4 | `shelves-progress.jpg` | Illustration: a few jobs later, the first trophies have taken their place. |
 | 5 | `shelves-full.jpg` | Illustration: the full collection. Nobody takes it off the shelves any more. |
 
-`nexus-header.jpg` va dans le champ *Header*. `banner.jpg` ne sert qu'au README.
+`nexus-header.jpg` va dans le champ *Header*. Il est sans titre : Nexus écrit le nom du mod par-dessus. `banner.jpg` ne sert qu'au README.
 
 Captures en jeu à ajouter : les deux étagères en verre, un message d'indice à l'écran, une étagère avec un objet remis à
 Delvin.

@@ -89,7 +89,8 @@ Certains mods cherchent les objets du jeu de base eux-mêmes : le musée de
 ## Désinstallation
 
 Allez dans la Citerne, tapez `set TGTP_LockTrophies to 2`, attendez une dizaine de secondes que les objets du jeu
-reviennent, sortez de la Citerne et sauvegardez. Retirez ensuite le mod.
+reviennent, sortez de la Citerne et sauvegardez. Retirez ensuite le mod. Un trophée que vous
+portez reste dans votre sac.
 
 ## Le construire soi-même
 

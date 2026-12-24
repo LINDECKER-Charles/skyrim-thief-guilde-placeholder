@@ -85,7 +85,7 @@ these shelves. `set TGTP_LockTrophies to 2` brings those very items back a few s
 ## Uninstalling
 
 Go to the Cistern, type `set TGTP_LockTrophies to 2`, wait about ten seconds so that the items of the game come back,
-leave the Cistern and save. Then remove the mod.
+leave the Cistern and save. Then remove the mod. A trophy that you carry stays in your bag.
 
 ## Building it yourself
 

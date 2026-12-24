@@ -1,0 +1,16 @@
+# Images de la page
+
+Rendus faits par `tools/visuals/` : chaque légende commence par « Illustration ». Ordre de la galerie :
+
+| Ordre | Fichier | Légende |
+|---|---|---|
+| 1 | `nexus-cover.jpg` | Thieves Guild Trophy Placeholders |
+| 2 | `shelves-missing.jpg` | Illustration: the shelves at the start. Everything is still to be found. |
+| 3 | `hint.jpg` | Illustration: examining a cast names the quest and gives a hint. |
+| 4 | `shelves-progress.jpg` | Illustration: a few jobs later, the first trophies have taken their place. |
+| 5 | `shelves-full.jpg` | Illustration: the full collection. Nobody takes it off the shelves any more. |
+
+`nexus-header.jpg` va dans le champ *Header*. `banner.jpg` ne sert qu'au README.
+
+Captures en jeu à ajouter : les deux étagères en verre, un message d'indice à l'écran, une étagère avec un objet remis à
+Delvin.

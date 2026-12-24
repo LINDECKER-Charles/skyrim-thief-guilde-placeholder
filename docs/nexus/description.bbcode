@@ -1,0 +1,59 @@
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/skyrim-thief-guilde-placeholder/main/docs/images/nexus-cover.jpg[/img][/center]
+
+The Thieves Guild keeps its trophies on two shelves of the Cistern, and nothing tells you what is missing. With this mod, [b]every trophy waits at its place as a see-through glass cast[/b]. You see its shape, its size and what it looks like, and you know at a glance what is left to find.
+
+[line]
+
+[size=5][b]What it does[/b][/size]
+[list]
+[*][b]See what is missing.[/b] 15 glass casts stand where the trophies will go. Each one leaves when its trophy arrives.
+[*][b]Know where to look.[/b] Examine a cast: it names the quest and gives a small hint, without telling the story. For the odd jobs and the stones of Barenziah, it also shows how many you have done or found.
+[*][b]Keep the shelves full.[/b] In the base game, you can take the items given to Delvin Mallory back from the shelf and sell them again. Here, they stay on display.
+[/list]
+No SKSE, no menu, no new quest in your journal.
+
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/skyrim-thief-guilde-placeholder/main/docs/images/shelves-missing.jpg[/img]
+[i]Illustration: the shelves at the start. Everything is still to be found.[/i][/center]
+
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/skyrim-thief-guilde-placeholder/main/docs/images/hint.jpg[/img]
+[i]Illustration: examining a cast names the quest and gives a hint.[/i][/center]
+
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/skyrim-thief-guilde-placeholder/main/docs/images/shelves-progress.jpg[/img]
+[i]Illustration: a few jobs later, the first trophies have taken their place.[/i][/center]
+
+[line]
+
+[size=5][b]The 15 trophies[/b][/size]
+[list]
+[*][b]Seven items to steal[/b] during the quests of the Guild: Queen Bee Statue, Honningbrew Decanter, East Empire Shipping Map, Model Ship, Dwemer Puzzle Cube, Bust of the Gray Fox, Left Eye of the Falmer.
+[*][b]Seven gifts[/b] for the odd jobs of Delvin and Vex: Jeweled Candlestick, Ornate Drinking Horn, Golden Ship Model, Golden Urn, Jeweled Goblet, Jeweled Pitcher, Jeweled Flagon.
+[*][b]Barenziah's Crown[/b], on its stand.
+[/list]
+
+[size=5][b]Requirements and installation[/b][/size]
+Skyrim Special Edition or Anniversary Edition, 1.5.97 or later. Nothing else. Install it with your mod manager; its place in the load order does not matter.
+
+You can add it to a save in progress: trophies that you have already earned are shown at once. If you took an item back from its shelf before, the shelf is filled again.
+
+[size=5][b]Museums, and taking the trophies back[/b][/size]
+Some mods need the real items: the museum of Legacy of the Dragonborn, for example, collects them from these shelves. Type this in the console, and the rule of the base game is back a few seconds later:
+[code]set TGTP_LockTrophies to 0[/code]
+Use 1 to lock the shelves again. The choice is kept in your save.
+
+[size=5][b]Compatibility[/b][/size]
+[list]
+[*][b]Overhauls of the Cistern:[/b] the plugin edits no record of the game, not even the cell, so their light, music and furniture stay. If one moves the trophies, the casts follow.
+[*][b]Mesh and texture replacers:[/b] a trophy given to the Guild uses your replacer. The glass cast keeps the shape of the base game.
+[*][b]Mods that change the number of odd jobs:[/b] the casts follow the quest, whatever the number. Only the "usually" of the hint is the one of the base game.
+[*][b]Unofficial Skyrim Special Edition Patch:[/b] works with it and without it. Without it, the Jeweled Pitcher never reaches its shelf in the base game; this mod puts it there.
+[/list]
+
+[size=5][b]Uninstalling[/b][/size]
+Go to the Cistern, type [font=Courier New]set TGTP_LockTrophies to 0[/font], wait about ten seconds so that the items of the game come back, leave the Cistern and save. Then remove the mod.
+
+[line]
+
+[size=5][b]Sources[/b][/size]
+The plugin and the meshes are made by a tool that reads your own copy of the game. The code, the scripts and the releases are on [url=https://github.com/LINDECKER-Charles/skyrim-thief-guilde-placeholder]GitHub[/url], under GPL-3.0-or-later. Bug reports are welcome [url=https://github.com/LINDECKER-Charles/skyrim-thief-guilde-placeholder/issues]there[/url] or in the Bugs tab.
+
+The pictures of this page are renders made in Blender from the files of the game, not in-game screenshots.

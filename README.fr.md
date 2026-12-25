@@ -52,6 +52,9 @@ Téléchargez l'archive depuis les [releases](https://github.com/LINDECKER-Charl
 faut que Skyrim Special Edition, 1.5.97 ou plus récent. La place dans l'ordre de chargement n'a pas d'importance.
 [SkyUI](https://www.nexusmods.com/skyrimspecialedition/mods/12604) ajoute la page de réglages, et reste facultatif.
 
+MO2 et Vortex ouvrent un petit installeur avec la bannière du mod et une seule option *Thanks*, cochée et verrouillée :
+rien à choisir, il suffit de valider.
+
 Le mod s'ajoute à une partie en cours : les trophées déjà gagnés s'affichent tout de suite. Si vous aviez repris un objet
 sur son étagère, l'étagère est de nouveau garnie.
 

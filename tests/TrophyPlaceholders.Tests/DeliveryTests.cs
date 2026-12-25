@@ -17,6 +17,7 @@ public class DeliveryTests
         temp.File("seq", dist, "Seq", "ThievesGuildTrophyPlaceholders.seq");
         temp.File("pex", dist, "Scripts", "A.pex");
         temp.File("source", "repo", "src", "Papyrus", "A.psc");
+        temp.File("banner", "repo", "docs", "images", "banner.jpg");
         foreach (var trophy in TrophyCatalog.All)
         {
             temp.File("nif", dist, "Meshes", "TGTP", trophy.Mesh + ".nif");
@@ -37,7 +38,10 @@ public class DeliveryTests
         Assert.Equal(first, second);
         Assert.Equal("ThievesGuildTrophyPlaceholders-1.2.3.zip", Path.GetFileName(first.Path));
         using var zip = ZipFile.OpenRead(first.Path);
-        Assert.Equal(TrophyCatalog.All.Count + 3, zip.Entries.Count);
+        Assert.Equal(TrophyCatalog.All.Count + 6, zip.Entries.Count);
+        Assert.Equal(
+            [FomodInstaller.InfoPath, FomodInstaller.ModuleConfigPath, FomodInstaller.BannerPath],
+            zip.Entries.TakeLast(3).Select(e => e.FullName));
         Assert.Contains(zip.Entries, e => e.FullName == Workspace.PluginFileName);
         Assert.Contains(zip.Entries, e => e.FullName == "Meshes/TGTP/Crown.nif");
         Assert.Equal(
@@ -58,6 +62,19 @@ public class DeliveryTests
 
         Assert.Contains("Meshes/TGTP/BeeStatue.nif", refusal.Message, StringComparison.Ordinal);
         Assert.Contains("Scripts/B.pex", refusal.Message, StringComparison.Ordinal);
+        Assert.False(Directory.Exists(workspace.ArtifactsDirectory));
+    }
+
+    [Fact]
+    public void A_missing_banner_stops_the_archive()
+    {
+        using var temp = new TempDirectory();
+        var workspace = Built(temp);
+        File.Delete(workspace.BannerPath);
+
+        var refusal = Assert.Throws<BuildException>(() => ReleasePackager.Package(workspace, "1.2.3"));
+
+        Assert.Contains("docs/images/banner.jpg", refusal.Message, StringComparison.Ordinal);
         Assert.False(Directory.Exists(workspace.ArtifactsDirectory));
     }
 

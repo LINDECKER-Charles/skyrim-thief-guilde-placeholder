@@ -10,7 +10,7 @@ Ce que contient chaque champ du formulaire de la page :
 | Mod name | `Thieves Guild Trophy Placeholders` |
 | Category | *Guilds/Factions* |
 | Language | English |
-| Version | `1.1.0` |
+| Version | `1.2.0` |
 | Adult content | non |
 | Brief overview | `summary.txt` (350 caractères au plus) |
 | Description | `description.bbcode`, collée dans l'éditeur en mode BBCode |

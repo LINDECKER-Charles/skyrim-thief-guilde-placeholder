@@ -21,9 +21,11 @@ are versioned. The archive of the mod contains none of these images.
 | `bust-and-crown.jpg` | 1920x1080 | the Bust of the Gray Fox and Barenziah's Crown in glass, with their hints |
 | `menu.jpg` | 1920x1080 | the settings page, with the text of its script and the default settings |
 | `shelves-full.jpg` | 1920x1080 | the 15 trophies earned |
+| `emblem.png` | 900x900 | the emblem of the mod, transparent background |
 
 **What differs from the game.** The renderer is Blender's Cycles, not the engine of the game: light bounces, materials
 are approximated, and a few fill lights are added. The message box of `hint.jpg` and the settings
 page of `menu.jpg` are drawn, not captured.
 
-The mark of the Guild, a ring in a diamond, is drawn by `compose.py` after the banners of the Cistern.
+The emblem, a ring in a diamond, is modelled by [`emblem.py`](../../tools/visuals/emblem.py) after the mark of the Guild on the
+banners of the Cistern, without any file of the game.

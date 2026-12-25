@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / "work" / "visuals"
 FACE = Path("C:/Windows/Fonts/bahnschrift.ttf")
+EMBLEM = ROOT / "docs" / "images" / "emblem.png"
 
 WHITE, GREY, GLASS, INK = (238, 238, 232), (186, 190, 192), (170, 214, 240), (8, 10, 12)
 TITLE = ("Thieves Guild", "Trophy Placeholders")
@@ -71,21 +72,16 @@ class Picture:
             pen.text((place, y), letter, colour, face, anchor="l" + anchor[1])
         return total
 
-    def sigil(self, middle, height, colour=CREAM):
-        """The mark of the Guild, a ring in a diamond, drawn from its proportions on the banners of the Cistern."""
-        scale, wide = 4, 0.58  # of the diamond, for a height of 1
-        box = round(height * scale * 1.1)
-        drawn = Image.new("L", (box, box))
-        pen, half, stroke = ImageDraw.Draw(drawn), box / 2, max(3, round(height * scale * 0.036))
-        up, across, ring = height * scale / 2, height * scale / 2 * wide, height * scale * 0.215
-        corners = [(half, half - up), (half + across, half), (half, half + up), (half - across, half)]
-        pen.line([*corners, *corners[:2]], fill=255, width=stroke, joint="curve")
-        pen.ellipse([half - ring, half - ring, half + ring, half + ring], outline=255, width=stroke)
-        mark = Image.new("L", self.size)
-        small = drawn.resize((round(box / scale),) * 2, Image.Resampling.LANCZOS)
-        mark.paste(small, (round(middle[0] - small.width / 2), round(middle[1] - small.height / 2)))
-        self.image.paste(Image.new("RGB", self.size, INK), mask=mark.filter(ImageFilter.GaussianBlur(max(2, height / 16))))
-        self.image.paste(Image.new("RGB", self.size, colour), mask=mark)
+    def emblem(self, middle, height):
+        """The emblem of emblem.py, over the halo that the texts have."""
+        with Image.open(EMBLEM) as drawn:
+            mark = drawn.crop(drawn.getchannel("A").getbbox()).convert("RGBa")  # premultiplied: no dark edge once reduced
+        mark = mark.resize((round(mark.width * height / mark.height), height), Image.Resampling.LANCZOS).convert("RGBA")
+        at = (round(middle[0] - mark.width / 2), round(middle[1] - mark.height / 2))
+        mask = Image.new("L", self.size)
+        mask.paste(mark.getchannel("A"), at)
+        self.image.paste(Image.new("RGB", self.size, INK), mask=mask.filter(ImageFilter.GaussianBlur(height / 11)))
+        self.image.paste(mark, at, mark)
 
     def leader(self, points):
         """A line that ends in a dot, drawn large then reduced: PIL does not smooth its lines."""
@@ -113,7 +109,7 @@ class Picture:
         width, height = self.size
         self.ground()
         self.shade([(0, 0), (0.7, 0), (1, 225)], horizontal=False)
-        self.sigil((112, height - 108), 124)
+        self.emblem((112, height - 108), 124)
         self.text((172, height - 118), title, 60, style="SemiBold Condensed", spacing=0.02)
         self.text((172, height - 66), line, 34, GREY)
         return self
@@ -126,13 +122,13 @@ class Picture:
         print(f"{name}.jpg {width}x{height}")
 
 
-def titled(frame, size, scale, top, lines, sigil=0):
+def titled(frame, size, scale, top, lines, emblem=0):
     """The name of the mod on the left, over a shade."""
     picture = Picture(frame, size)
     picture.shade([(0, 215), (0.3, 150), (0.56, 0), (1, 0)], horizontal=True)
     left, y = round(76 * scale), top
-    if sigil:
-        picture.sigil((left + sigil * 0.29, y - sigil * 0.78), sigil)
+    if emblem:
+        picture.emblem((left + emblem * 0.29, y - emblem * 0.78), emblem)
     picture.text((left, y), "SKYRIM SPECIAL EDITION", round(27 * scale), GREY, spacing=0.22)
     for word in TITLE:
         y += round(104 * scale)
@@ -280,7 +276,7 @@ def main():
     def frame(name):
         return args.frames / f"{name}.png"
 
-    titled(frame("cover"), full, 0.98, 372, ["See what is missing. Know where to look.", "No SKSE needed, light plugin"], sigil=170).save(args.out, "nexus-cover")
+    titled(frame("cover"), full, 0.98, 372, ["See what is missing. Know where to look.", "No SKSE needed, light plugin"], emblem=170).save(args.out, "nexus-cover")
     # Nexus writes the name of the mod over the lower left of its header.
     header = Picture(frame("wide"), (1300, 372))
     header.shade([(0, 150), (0.4, 0), (1, 0)], horizontal=True)
@@ -301,7 +297,7 @@ def main():
     menu(frame("progress"), full, ROOT / "src" / "Papyrus" / "TGTP_Menu.psc").caption("Your shelves, your rules", "Settings page for SkyUI, optional").save(args.out, "menu")
     message = hint(frame("close"), full, hints["BeeStatue"])
     message.ground()
-    message.sigil((112, full[1] - 108), 124)
+    message.emblem((112, full[1] - 108), 124)
     message.save(args.out, "hint")
 
 
